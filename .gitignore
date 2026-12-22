@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+node_modules/
+.vercel/
+.next/
+executions/
+*.log
+*-log.json
+execution*.json
+*.wav
+*.mp3
