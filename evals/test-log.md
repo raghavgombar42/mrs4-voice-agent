@@ -91,3 +91,5 @@ V10 (`8dcdf25c-c267-4290-a4c8-37d98ea2ad63`, 120 s, 7 cents, ended by the agent)
 - E4 Interrupts mid-sentence: **PASS, but slow**. It stopped before finishing the list and answered the new question. It went quiet 4.3 s after the first "wait, can I stop you" and 1.2 s after the second.
 - Closing: **PASS**. Asked "Is there anything else?", waited, then said goodbye and ended the call. This confirms the V9 correction for a rebooking.
 - Small problem: it answered "my PNR is" with "I'm sorry, was that for me?". Line removed, 12:53. **Rerun: PENDING.**
+
+Change at 12:55, asked for after V9: the passenger can now speak over the goodbye, which cancels the hang-up (`interruptible_hangup_message`). Bolna's docs list no fixed pause after a goodbye. **Not tested by voice: PENDING.** T11 Wants a human: **still PENDING**, not reached in V9 or V10.
