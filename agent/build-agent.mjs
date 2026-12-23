@@ -42,7 +42,7 @@ const tools = [
 const prompt = readFileSync(here("prompt.md"), "utf8");
 const agent_config = {
   agent_name: NAME, agent_type: "other", webhook_url: null,
-  agent_welcome_message: "Hello, this is Shreya, an AI assistant calling from IndiGo customer support, with an important update about your flight booking. Could you tell me your six-character PNR, please?",
+  agent_welcome_message: "Hello, this is Shreya, an AI assistant calling from IndiGo. I have an update about your flight booking. Could you tell me your six-character PNR, please?",
   tasks: [{
     task_type: "conversation",
     toolchain: { execution: "parallel", pipelines: [["transcriber", "llm", "synthesizer"]] },
@@ -50,15 +50,15 @@ const agent_config = {
       llm_agent: { agent_type: "simple_llm_agent", agent_flow_type: "streaming",
         llm_config: { provider: "bolna", family: "openai", model: "google/gemma-4-26B-A4B-it", max_tokens: 200, temperature: 0.1 } },
       synthesizer: { provider: "sarvam", stream: true, buffer_size: 100, audio_format: "wav",
-        provider_config: { voice: "Shreya", voice_id: "shreya", model: "bulbul:v3", language: "en-IN", speed: 0.95 } },
-      transcriber: { provider: "deepgram", model: "nova-3", language: "en", stream: true, encoding: "linear16", sampling_rate: 16000, endpointing: 300, keywords: "IndiGo, PNR, PNR number, booking reference, refund, surname, B for Bombay, D for Delhi, P for Pune, T for Thane, C for Chennai, G for Goa, V for Vizag" },
+        provider_config: { voice: "Simran", voice_id: "simran", model: "bulbul:v3", language: "en-IN", speed: 0.95 } },
+      transcriber: { provider: "deepgram", model: "nova-3", language: "en", stream: true, encoding: "linear16", sampling_rate: 16000, endpointing: 300, keywords: "IndiGo, PNR, PNR number, booking reference, refund, surname, B for Bravo, C for Charlie, D for Delta, D for Delhi, E for Echo, G for Golf, P for Papa, S for Sierra, T for Tango, V for Victor" },
       input: { provider: "plivo", format: "wav" }, output: { provider: "plivo", format: "wav" },
       api_tools: { tools: tools.map((t) => t.def), tools_params: Object.fromEntries(tools.map((t) => [t.def.name, t.params])) },
     },
     task_config: {
-      call_terminate: 600, hangup_after_silence: 25, incremental_delay: 500, number_of_words_for_interruption: 2, interruption_backoff_period: 100,
+      call_terminate: 600, hangup_after_silence: 35, incremental_delay: 500, number_of_words_for_interruption: 2, interruption_backoff_period: 100,
       noise_cancellation_level: 70, optimize_latency: true,
-      check_if_user_online: true, trigger_user_online_message_after: 10, check_user_online_message: "Hello, are you still there?",
+      check_if_user_online: true, trigger_user_online_message_after: 10, check_user_online_message: "Are you still there? Take your time.",
       hangup_after_LLMCall: true,
       call_cancellation_prompt: "Decide if this call is complete, looking at the assistant's latest message. It is complete if that message is (1) a handoff statement that tells the passenger to contact IndiGo customer support and asks no question, or (2) a closing sentence after the passenger said they need nothing else, is the wrong person, is driving, or cannot talk now. It is not complete if the latest message asks a question, a tool is running or its result has not been read out, or a flight or refund is still being chosen or confirmed.",
       call_hangup_message: "Take care. Goodbye.",

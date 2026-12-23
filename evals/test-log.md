@@ -70,3 +70,12 @@ V8 (`516eb608-619a-4855-b936-0705f738a58f`, 159.5 s, 10.5 cents, ended by the ag
 - Permission to show flights was asked once. V1 asked five times.
 - The caller made sounds over the agent for up to 1.3 s and the agent finished its sentences. A real interruption was not tried.
 - New problem: it answered "hello" with "Sorry, was that for me?" twice. It also asked "anything else?" twice. **Both rules corrected, 12:34. Rerun: PENDING.**
+
+**Recognition, not the API, caused the V7 failure.** The API was sent SB3B6W and then SP3D6W. The booking is SB3D6W, so both "not found" replies were correct.
+
+**Final changes, 12:40** (rollback tag `v2-before-final-changes`). All reruns **PENDING**:
+- Recognition: after a first miss, sound-alike letters are read with words (B for Bravo, D for Delta). The corrected PNR needs a clear yes before the second lookup. It never suggests or guesses a PNR.
+- Silence: a gentler "Are you still there? Take your time." Hang-up on silence moved from 25 s to 35 s.
+- Voice: Shreya (listed by Bolna under news) to Simran (described by Sarvam as rich and mature), same speed. Shorter greeting, because it was the loudest part of the call.
+- Closing: the agent now says goodbye itself, because the system goodbye did not play in V7 or V8.
+- Interruptions: kept at two words. No new evidence to change it.

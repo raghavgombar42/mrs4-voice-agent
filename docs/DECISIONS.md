@@ -17,5 +17,8 @@
 | A refund needs the flights read out first, even if the passenger opens with "refund me" | The pack allows a refund only after all options are declined. Looking flights up silently is not offering them | A slightly longer refund call |
 | On a refund request, read the flights out without asking permission | Test chat C2 failed: the agent asked "may I show you", never showed them, and refunded | The passenger hears flights they may not want |
 | The agent has a name, Shreya, and says it is an AI in its first sentence | A name is warmer. Saying it is an AI keeps trust, since it can rebook or refund | A slightly longer greeting |
+| Two words to interrupt, not one | "Okay" was breaking the agent's sentences | A one-word interruption may be missed, except "stop" and "wait" |
+| Spell sound-alike letters with words after a failed lookup | D was heard as B on two calls and locked out a real passenger | One extra turn, only after a miss |
+| Simran voice, not Shreya | Bolna lists the Shreya voice under news. Sarvam describes Simran as rich and mature | Not yet compared by listeners |
 | No knowledge base, Telegram, email or second language | The pack does not ask for them | Breadth |
 | Public web-call page instead of Bolna's Share link | The Share link asked for a login in a private window | A small page to maintain |
