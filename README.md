@@ -16,7 +16,7 @@ Mock API and mock data. Not affiliated with or endorsed by IndiGo.
 
 ## Setup
 1. Install Node 18 or later.
-2. Set `BOLNA_API_KEY` and `SANDBOX_TOKEN` as environment variables. `TRANSFER_NUMBER` is optional and adds human transfer.
+2. Set `BOLNA_API_KEY` and `SANDBOX_TOKEN` as environment variables.
 3. Run `node agent/build-agent.mjs`. It creates or updates the agent, reads it back and checks what was saved.
 
 ## Status

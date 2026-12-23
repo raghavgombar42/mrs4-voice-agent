@@ -1,9 +1,9 @@
 // Creates or updates the "IndiGo Flight Rebooking" agent on Bolna, reads it back and checks what was saved.
-// Needs BOLNA_API_KEY and SANDBOX_TOKEN in the environment. TRANSFER_NUMBER is optional (adds human transfer).
+// Needs BOLNA_API_KEY and SANDBOX_TOKEN in the environment.
 // No secret is printed or written: tools.json always carries placeholders.
 import { readFileSync, writeFileSync } from "node:fs";
 
-const { BOLNA_API_KEY, SANDBOX_TOKEN, TRANSFER_NUMBER } = process.env;
+const { BOLNA_API_KEY, SANDBOX_TOKEN } = process.env;
 if (!BOLNA_API_KEY || !SANDBOX_TOKEN) throw new Error("Set BOLNA_API_KEY and SANDBOX_TOKEN first");
 const NAME = "IndiGo Flight Rebooking";
 const BOLNA = "https://api.bolna.ai/v2/agent";
@@ -38,14 +38,6 @@ const tools = [
     "Use this only when the caller declined all alternative flights and clearly said yes to a full refund. Never use it after a successful rebooking or refund, or after a rebook or refund whose result is unknown.",
     { pnr: samePnr }),
 ];
-if (TRANSFER_NUMBER) tools.push({
-  def: {
-    name: "transfer_call", key: "transfer_call", pre_call_message: "Of course. I am connecting you to a member of our team. Please stay on the line.",
-    description: "Transfer to a human when the caller asks for a person, accepts your offer of one, verification failed twice, or a rebook or refund result is unknown. Use no other tool afterwards.",
-    parameters: { type: "object", properties: { call_sid: str("Unique call id") }, required: ["call_sid"] },
-  },
-  params: { method: "POST", url: null, param: { call_sid: "%(call_sid)s", call_transfer_number: TRANSFER_NUMBER }, headers: {} },
-});
 
 const prompt = readFileSync(here("prompt.md"), "utf8");
 const agent_config = {
@@ -68,14 +60,14 @@ const agent_config = {
       noise_cancellation_level: 70, optimize_latency: true,
       check_if_user_online: true, trigger_user_online_message_after: 10, check_user_online_message: "Hello, are you still there?",
       hangup_after_LLMCall: true,
-      call_cancellation_prompt: "End the call only if the assistant has already said goodbye and the passenger has nothing more to ask. Never end it while a question is open, a tool is running, a flight or refund is being confirmed, or a transfer is in progress.",
+      call_cancellation_prompt: "End the call only if the assistant has already said goodbye and the passenger has nothing more to ask. Never end it while a question is open, a tool is running, or a flight or refund is being confirmed.",
       call_hangup_message: "Thank you for your time. Goodbye.",
     },
   }],
 };
 const body = JSON.stringify({ agent_config, agent_prompts: { task_1: { system_prompt: prompt } } });
 
-const mask = (p) => ({ ...p, ...(p.api_token && { api_token: "Bearer <SANDBOX_TOKEN>" }), ...(p.param?.call_transfer_number && { param: { ...p.param, call_transfer_number: "<TRANSFER_NUMBER>" } }) });
+const mask = (p) => ({ ...p, ...(p.api_token && { api_token: "Bearer <SANDBOX_TOKEN>" }) });
 writeFileSync(here("tools.json"), JSON.stringify(tools.map((t) => ({ ...t.def, value: mask(t.params) })), null, 2) + "\n");
 
 const call = async (url, opt = {}) => { const r = await fetch(url, { headers, ...opt }); const t = await r.text(); if (!r.ok) throw new Error(`HTTP ${r.status} ${t.replaceAll(bearer, "Bearer <MASKED>").slice(0, 600)}`); return JSON.parse(t); };

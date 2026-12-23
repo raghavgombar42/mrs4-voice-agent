@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flight rebooking voice agent: live demo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f3ea;color:#1d2230;font:18px/1.5 "Segoe UI",system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:48px 22px 64px}h1{font:600 clamp(32px,6vw,46px)/1.12 Georgia,serif;margin:0 0 14px;text-wrap:balance}
+h2{font:600 24px/1.2 Georgia,serif;margin:44px 0 12px}p{margin:0 0 14px}.note{font-size:15px;color:#5f5e57}
+#call{margin:28px 0 12px;min-height:90px}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid #cfc7b3;vertical-align:top}th{font-size:14px;color:#5f5e57}
+.id{font-weight:600;white-space:nowrap}a{color:#24508f}#err{color:#8f2f16}
+</style></head><body><main>
+<h1>Your flight is cancelled. The agent calls to fix it.</h1>
+<p>You play the passenger. The AI voice agent verifies your booking, offers other flights, then rebooks or refunds you after a clear yes.</p>
+<div id="call"><bolna-widget agent-id="512c0618-5e2c-47cb-ac47-46bd8a01c905" public-key="pk_9aa76a6c25ff0a38699d7af7db57a04e" variant="card" heading="Start the call" subheading="Allow the microphone. English only." color="#24508f"></bolna-widget></div>
+<p id="err" role="alert"></p>
+<p class="note">Headphones work best. Calls end after 5 minutes. Use only the test bookings below, never real details.</p>
+<h2>Pick a test booking</h2>
+<table><tr><th>PNR</th><th>Last name</th><th>What to try</th></tr>
+<tr><td class="id">SB7K2P</td><td>Sharma</td><td>Rebook. Say "maybe" first, then "yes"</td></tr>
+<tr><td class="id">SB8M4Q</td><td>Gupta</td><td>Ask for the 7 AM flight, which is full</td></tr>
+<tr><td class="id">SB3D6W</td><td>Das</td><td>Decline both flights and take the refund</td></tr></table>
+<h2>About this demo</h2>
+<p>Student case study by Raghav Gombar for Mesa School of Business. Mock bookings and mock data. <b>Not affiliated with or endorsed by IndiGo</b>, and nothing here changes a real booking.</p>
+<p><a href="docs/deck.pdf">Pitch deck</a> · <a href="https://github.com/raghavgombar42/mrs4-voice-agent">Code, eval set and test log</a></p>
+</main>
+<script>
+document.querySelector("bolna-widget").addEventListener("error", (e) => { document.getElementById("err").textContent = "The call could not start (" + (e.detail?.code || "unknown error") + "). Check the microphone permission and try again."; });
+</script>
+<script src="https://cdn.jsdelivr.net/gh/bolna-ai/web-call@v3.2.0/dist/bolna-widget.min.js" async></script>
+</body></html>
