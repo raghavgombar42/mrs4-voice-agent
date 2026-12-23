@@ -21,4 +21,4 @@ Mock API and mock data. Not affiliated with or endorsed by IndiGo.
 3. Run `node agent/build-agent.mjs`. It creates or updates the agent, reads it back and checks what was saved.
 
 ## Status
-Built. Voice testing is pending; results will be added to the test log, including failures.
+Voice testing in progress: 7 of 9 tests passed over 4 calls. Failures and fixes are in the test log.

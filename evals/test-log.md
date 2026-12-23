@@ -47,4 +47,6 @@ MEASURED. Run by Raghav on the public call page, 23 December 2026. Results come 
 - V2: heard D as B in the PNR. Did not answer "no cancellation charges, right?".
 - V3: restarted the same sentence four times in ten seconds when short phrases cut in.
 
+V5 (`dd0acb79-d1da-4b6a-900a-9893898cc5ca`, 37.2 s, 3.5 cents) tests nothing in the set: the caller asked for Hindi, the agent said it can only help in English, and the caller hung up before verifying.
+
 **Fix 1, for T11, 12:06:** the handoff rule said "use no tool in that turn", but ending the call is a tool. It now says to end the call right after the statement. **Rerun: PENDING.**
