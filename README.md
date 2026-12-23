@@ -1,5 +1,23 @@
-# MRS 4 voice agent
+# IndiGo Flight Rebooking voice agent
 
-Individual build for the Mesa School of Business AI Assessment Day, 23 December 2026, on Bolna.
+An outbound voice agent that calls a passenger whose flight is cancelled, verifies them, offers other flights, then rebooks or refunds after a clear yes. Built on Bolna by Raghav Gombar for the Mesa School of Business AI Assessment, 23 December 2026.
 
-This is an empty skeleton set up the night before. The company, the agent and all results are added during the exam.
+Mock API and mock data. Not affiliated with or endorsed by IndiGo.
+
+| What | Where |
+|---|---|
+| Pitch deck | [docs/deck.pdf](docs/deck.pdf) |
+| Eval set | [evals/eval-set.md](evals/eval-set.md) |
+| Test log | [evals/test-log.md](evals/test-log.md) |
+| Prompt | [agent/prompt.md](agent/prompt.md) |
+| Tool JSON | [agent/tools.json](agent/tools.json) (keys replaced with placeholders) |
+| Decisions | [docs/DECISIONS.md](docs/DECISIONS.md) |
+| Agent ID | `512c0618-5e2c-47cb-ac47-46bd8a01c905` |
+
+## Setup
+1. Install Node 18 or later.
+2. Set `BOLNA_API_KEY` and `SANDBOX_TOKEN` as environment variables. `TRANSFER_NUMBER` is optional and adds human transfer.
+3. Run `node agent/build-agent.mjs`. It creates or updates the agent, reads it back and checks what was saved.
+
+## Status
+Built. Voice testing is pending; results will be added to the test log, including failures.

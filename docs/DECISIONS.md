@@ -1,0 +1,16 @@
+# Decisions
+
+| Decision | Why | What we gave up |
+|---|---|---|
+| Ask before reading out other flights | Gives a stressed passenger a turn after bad news, and avoids the model announcing a lookup it never makes (seen in practice) | One extra turn |
+| Before verification, say only "an important update about your flight booking" | The pack asks for the reason for the call and for no data before verification. This does both | The caller does not hear "cancelled" straight away |
+| Send only the surname | "Neha Sharma" returns 404, "Sharma" works (tested) | Nothing |
+| Soft-errors header on every tool | Errors arrive as readable text, so each can have its own reply. Works on the live API, not mentioned in the pack | Relies on an extra Mesa feature |
+| Neutral waiting lines for rebook and refund | "I am moving you to that flight now" sounds finished even when the flight is full | A little warmth |
+| One successful change per call, but a full flight allows another try | After a 409 nothing was booked, so a different flight with a new yes is safe | Nothing |
+| Unknown result blocks both rebook and refund | A retry could act twice, and a refund after a hidden rebooking would be both | The passenger waits for a human |
+| Speech recognition boosts only "IndiGo" and "PNR" | Boosting the test surnames would make our tests look better than real calls | Surnames may be misheard more often; the agent asks for spelling |
+| Gemma 4, not GPT-4.1 mini | GPT-4.1 mini stops on Bolna on 31 Dec 2026. Gemma 4 made 6 of 6 correct tool calls in the practice build | Smaller model |
+| Interrupt after 1 word, linear delay 500 ms | The practice agent talked over the caller and jumped in on pauses | A cough may stop it; slightly slower replies |
+| No knowledge base, Telegram, email or second language | The pack does not ask for them | Breadth |
+| Public web-call page instead of Bolna's Share link | The Share link asked for a login in a private window | A small page to maintain |

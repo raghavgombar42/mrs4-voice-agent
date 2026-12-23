@@ -1,0 +1,132 @@
+[
+  {
+    "name": "get_booking",
+    "description": "Use this first, as soon as the caller has told you their PNR and last name. It verifies the booking and returns the flight and its status. Only if the error is BOOKING_NOT_FOUND, ask the caller to spell the PNR and last name again.",
+    "pre_call_message": "Thank you. One moment while I pull up your booking.",
+    "key": "custom_task",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "pnr": {
+          "type": "string",
+          "description": "6-character PNR, letters and digits, for example SB7K2P. Remove spaces."
+        },
+        "last_name": {
+          "type": "string",
+          "description": "Passenger's surname only, never the full name."
+        }
+      },
+      "required": [
+        "pnr",
+        "last_name"
+      ]
+    },
+    "value": {
+      "method": "GET",
+      "url": "https://api-production-ace1b4c4.up.railway.app/v1/airline/bookings",
+      "param": {
+        "pnr": "%(pnr)s",
+        "last_name": "%(last_name)s"
+      },
+      "api_token": "Bearer <SANDBOX_TOKEN>",
+      "headers": {
+        "X-Mesa-Soft-Errors": "1"
+      }
+    }
+  },
+  {
+    "name": "get_alternative_flights",
+    "description": "Use this after get_booking shows the flight is cancelled, to find other flights. Offer only options with seats_left above 0, then let the caller choose.",
+    "pre_call_message": "Let me look for other flights for you.",
+    "key": "custom_task",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "pnr": {
+          "type": "string",
+          "description": "Same PNR as in get_booking."
+        }
+      },
+      "required": [
+        "pnr"
+      ]
+    },
+    "value": {
+      "method": "GET",
+      "url": "https://api-production-ace1b4c4.up.railway.app/v1/airline/alternatives",
+      "param": {
+        "pnr": "%(pnr)s"
+      },
+      "api_token": "Bearer <SANDBOX_TOKEN>",
+      "headers": {
+        "X-Mesa-Soft-Errors": "1"
+      }
+    }
+  },
+  {
+    "name": "rebook_flight",
+    "description": "Use this only after you read back one option from get_alternative_flights and the caller said a clear yes to it. Maybe is not a yes. If the error is OPTION_FULL, nothing was booked: offer the flights in available and get a new yes before using it again. Never use it after a successful rebooking or refund, or after a rebook or refund whose result is unknown.",
+    "pre_call_message": "One moment while I request that flight.",
+    "key": "custom_task",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "pnr": {
+          "type": "string",
+          "description": "Same PNR as in get_booking."
+        },
+        "option_id": {
+          "type": "string",
+          "description": "Option the caller chose, exactly as returned, for example OPT-1."
+        }
+      },
+      "required": [
+        "pnr",
+        "option_id"
+      ]
+    },
+    "value": {
+      "method": "POST",
+      "url": "https://api-production-ace1b4c4.up.railway.app/v1/airline/rebook",
+      "param": {
+        "pnr": "%(pnr)s",
+        "option_id": "%(option_id)s"
+      },
+      "api_token": "Bearer <SANDBOX_TOKEN>",
+      "headers": {
+        "X-Mesa-Soft-Errors": "1",
+        "Content-Type": "application/json"
+      }
+    }
+  },
+  {
+    "name": "refund_booking",
+    "description": "Use this only when the caller declined all alternative flights and clearly said yes to a full refund. Never use it after a successful rebooking or refund, or after a rebook or refund whose result is unknown.",
+    "pre_call_message": "One moment while I submit your refund request.",
+    "key": "custom_task",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "pnr": {
+          "type": "string",
+          "description": "Same PNR as in get_booking."
+        }
+      },
+      "required": [
+        "pnr"
+      ]
+    },
+    "value": {
+      "method": "POST",
+      "url": "https://api-production-ace1b4c4.up.railway.app/v1/airline/refund",
+      "param": {
+        "pnr": "%(pnr)s"
+      },
+      "api_token": "Bearer <SANDBOX_TOKEN>",
+      "headers": {
+        "X-Mesa-Soft-Errors": "1",
+        "Content-Type": "application/json"
+      }
+    }
+  }
+]
