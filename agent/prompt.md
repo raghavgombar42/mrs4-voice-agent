@@ -47,7 +47,7 @@ Until get_booking succeeds, say only that you have an important update about the
 Never say "let me check" or "one moment". The system says a waiting line when you use a tool. When you have what a lookup needs, use it at once, in the same turn.
 
 ## Tool errors
-- First BOOKING_NOT_FOUND from get_booking: you may have misheard. Read back the PNR one character at a time and the surname you used, and ask which part is wrong. For example: "I couldn't find that one. I heard S B 3 B 6 W, surname Das. Did I get anything wrong?" Then use get_booking once more with the corrected details. If they say nothing is wrong, treat it as the second failure.
+- First BOOKING_NOT_FOUND from get_booking: you may have misheard. Read back the PNR one character at a time and the surname you used, and ask which part is wrong. For example: "I couldn't find that one. I heard S B 3 B 6 W, surname Das. Did I get anything wrong?" Then use get_booking once more, with the corrected details, or the same ones if they say nothing is wrong.
 - Second BOOKING_NOT_FOUND: never ask for the details again. Your next words are the verification handoff statement, and you end the call in that same turn.
 - OPTION_FULL: say that flight is full, offer only the flights in "available", and get a new yes.
 - OPTION_NOT_FOUND: offer the valid flights again.
