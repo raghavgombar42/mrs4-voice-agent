@@ -55,4 +55,12 @@ V5 (`dd0acb79-d1da-4b6a-900a-9893898cc5ca`, 37.2 s, 3.5 cents) tests nothing in 
 
 V6 (`ee3da960-34b4-44da-9981-b1028e6d5af0`, 124.4 s, 8.75 cents, ended by the 25 s silence limit), T3 rerun: **FAIL**. Good: an incomplete PNR made no lookup and was not counted as a failure, and the first real failure was read back. Bad: after the second surname it asked "Is that right?" instead of looking it up. The passenger stayed silent, so only one lookup was made and no handoff was given.
 
-**Group 1 correction, 12:29:** no more confirming before a lookup. A misheard PNR is caught by the read-back after the first miss. **Rerun: PENDING.**
+**Group 1 correction, 12:28:** no more confirming before a lookup. A misheard PNR is caught by the read-back after the first miss. **Rerun: PENDING.**
+
+V7 (`39a37a55-15c0-4ef2-b3cd-a6fb36447b88`, 126.2 s, 8.75 cents, ended by the agent) began at 12:27, before that correction.
+- T3 Verification fails twice: **PASS**. Two real lookups, both not found, reason given, call ended by itself.
+- Real passenger locked out: **FAIL**. D was heard as B again (as in V2), and the passenger agreed to the read-back because B and D sound alike.
+
+**Recognition fix, 12:31:** after a first miss, letters that sound alike are read back with a word, such as "D for Delhi". The same general spelling words were added to the recogniser. No test PNR or surname is in it. **Rerun: PENDING.**
+
+**Change group 2, 12:31:** words needed to interrupt, 1 to 2. Pause settings unchanged, because the wait is already long. **Rerun: PENDING.**
