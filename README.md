@@ -27,4 +27,4 @@ Mock API and mock data. Not affiliated with or endorsed by IndiGo.
 One-page summary with the prompt, tool JSON and test log: [one-pager](one-pager/).
 
 ## How this was made
-I used a separate Claude chat for planning and the final deck design, a practice chat the night before, and ChatGPT as a reviewer.
+I used a separate Claude chat for planning and the final deck design, a practice chat the night before, and ChatGPT as a reviewer and for an earlier version of the deck.
