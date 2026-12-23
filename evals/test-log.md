@@ -73,9 +73,14 @@ V8 (`516eb608-619a-4855-b936-0705f738a58f`, 159.5 s, 10.5 cents, ended by the ag
 
 **Recognition, not the API, caused the V7 failure.** The API was sent SB3B6W and then SP3D6W. The booking is SB3D6W, so both "not found" replies were correct.
 
-**Final changes, 12:40** (rollback tag `v2-before-final-changes`). All reruns **PENDING**:
+**Final changes, 12:38** (rollback tag `v2-before-final-changes`). All reruns **PENDING**:
 - Recognition: after a first miss, sound-alike letters are read with words (B for Bravo, D for Delta). The corrected PNR needs a clear yes before the second lookup. It never suggests or guesses a PNR.
 - Silence: a gentler "Are you still there? Take your time." Hang-up on silence moved from 25 s to 35 s.
 - Voice: Shreya (listed by Bolna under news) to Simran (described by Sarvam as rich and mature), same speed. Shorter greeting, because it was the loudest part of the call.
 - Closing: the agent now says goodbye itself, because the system goodbye did not play in V7 or V8.
 - Interruptions: kept at two words. No new evidence to change it.
+
+V9 (`4db789bc-7f97-4443-b889-b3baf8c5526e`, 103.1 s, 7 cents, ended by the agent), first call on the final changes:
+- E1 Refund straight away and T7 Declines all: **PASS**. SB3D6W heard correctly first time, both flights read out and declined, 8,120 rupees stated, refunded after "yes please go ahead", RF-9698, spoken goodbye that finished before the call ended.
+- Letter spelling was not needed, so it is still untested.
+- New problem: it read the refund number and ended the call in the same turn, so the passenger could not ask anything and the handoff could not be tested. The passenger also felt unheard when flights were listed. **Both corrected, 12:51. Rerun: PENDING.**

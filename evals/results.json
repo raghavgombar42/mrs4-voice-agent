@@ -1,9 +1,9 @@
 {
   "total": {
-    "calls": 6,
-    "cost_cents": 70,
+    "calls": 9,
+    "cost_cents": 96.25,
     "bolna_hop_ms": {
-      "turns": 68,
+      "turns": 88,
       "median": 390,
       "p95": 1948,
       "worst": 2381
@@ -143,6 +143,79 @@
       "tools": [
         "get_booking {\"pnr\": \"SB7K2P\", \"last_name\": \"Kumar\"}",
         "  -> BOOKING_NOT_FOUND"
+      ]
+    },
+    {
+      "id": "39a37a55-15c0-4ef2-b3cd-a6fb36447b88",
+      "started": "2026-12-23T06:57:04.897095",
+      "provider": "web-call",
+      "seconds": 126.2,
+      "cost_cents": 8.75,
+      "ended": "Normal hangup",
+      "status": "completed",
+      "bolna_hop_ms": {
+        "turns": 7,
+        "median": 376,
+        "p95": 430,
+        "worst": 430
+      },
+      "tools": [
+        "get_booking {\"pnr\": \"SB3B6W\", \"last_name\": \"Das\"}",
+        "  -> BOOKING_NOT_FOUND",
+        "get_booking {\"pnr\": \"SP3D6W\", \"last_name\": \"Das\"}",
+        "  -> BOOKING_NOT_FOUND",
+        "end_call {\"called_fun\": \"end_call\", \"reason\": \"verification_failed_twice\"}",
+        "  -> ok"
+      ]
+    },
+    {
+      "id": "516eb608-619a-4855-b936-0705f738a58f",
+      "started": "2026-12-23T06:59:59.979360",
+      "provider": "web-call",
+      "seconds": 159.5,
+      "cost_cents": 10.5,
+      "ended": "Normal hangup",
+      "status": "completed",
+      "bolna_hop_ms": {
+        "turns": 8,
+        "median": 367,
+        "p95": 2375,
+        "worst": 2375
+      },
+      "tools": [
+        "get_booking {\"pnr\": \"SB7K2P\", \"last_name\": \"sharma\"}",
+        "  -> ok",
+        "get_alternative_flights {\"pnr\": \"SB7K2P\"}",
+        "  -> ok",
+        "rebook_flight {\"pnr\": \"SB7K2P\", \"option_id\": \"OPT-1\"}",
+        "  -> rebooked 6E 453",
+        "end_call {\"called_fun\": \"end_call\", \"reason\": \"user_goodbye\"}",
+        "  -> ok"
+      ]
+    },
+    {
+      "id": "4db789bc-7f97-4443-b889-b3baf8c5526e",
+      "started": "2026-12-23T07:17:29.255364",
+      "provider": "web-call",
+      "seconds": 103.1,
+      "cost_cents": 7,
+      "ended": "Normal hangup",
+      "status": "completed",
+      "bolna_hop_ms": {
+        "turns": 5,
+        "median": 394,
+        "p95": 433,
+        "worst": 433
+      },
+      "tools": [
+        "get_booking {\"pnr\": \"SB3D6W\", \"last_name\": \"das\"}",
+        "  -> ok",
+        "get_alternative_flights {\"pnr\": \"SB3D6W\"}",
+        "  -> ok",
+        "refund_booking {\"pnr\": \"SB3D6W\"}",
+        "  -> refunded RF-9698",
+        "end_call {\"called_fun\": \"end_call\", \"reason\": \"task_fulfilled\"}",
+        "  -> ok"
       ]
     }
   ]
