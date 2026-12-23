@@ -124,3 +124,11 @@ MEASURED unless marked.
 - The calls differ in script and are few, so these are signs, not proof of an improvement.
 
 Demo excerpt: `docs/demo-call.mp3`, the last 59 seconds of V10, one continuous cut. Mock booking, passenger played by Raghav.
+
+V12 (`5f15f279-1924-402b-bebf-9ecf8ff861ca`, 13:08, 90.6 s, 7 cents, `agent_ended_call`), on the 12:54 version:
+- T11 Insists on a human: **PASS**. Asked for a real person. It gave the reason, named customer support, said goodbye and triggered `end_call` with reason `user_wants_person`. It claimed no transfer. This replaces the V3 failure.
+- Genuine passenger verified: **FAIL**. P was heard as B, so get_booking was sent SB7K2B. The passenger then said "S B, B for ball, seven, K, two, P, P for parrot". The agent counted B twice and sent SBB7K2P, seven characters, then sent it again.
+- T3 limit of two lookups: **FAIL on this run** (it passed on V7). Three lookups were made, and the corrected PNR was not confirmed before the second.
+- The booking system was right each time: 404 for both wrong PNRs. No booking details were shared and nothing was changed.
+
+Standing after 12 calls, by voice: 11 of 22 cases run, 10 passed on their latest run. T3 is now the open failure. The cost figures above cover the first 9 full calls and leave V12 out.

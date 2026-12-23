@@ -1,11 +1,11 @@
 {
   "total": {
-    "calls": 11,
-    "cost_cents": 105,
+    "calls": 12,
+    "cost_cents": 112,
     "bolna_hop_ms": {
-      "turns": 97,
+      "turns": 101,
       "median": 389,
-      "p95": 1948,
+      "p95": 1819,
       "worst": 2381
     }
   },
@@ -258,6 +258,31 @@
         "worst": null
       },
       "tools": []
+    },
+    {
+      "id": "5f15f279-1924-402b-bebf-9ecf8ff861ca",
+      "started": "2026-12-23T07:38:33.016417",
+      "provider": "web-call",
+      "seconds": 90.6,
+      "cost_cents": 7,
+      "ended": "Normal hangup",
+      "status": "completed",
+      "bolna_hop_ms": {
+        "turns": 4,
+        "median": 366,
+        "p95": 1177,
+        "worst": 1177
+      },
+      "tools": [
+        "get_booking {\"pnr\": \"SB7K2B\", \"last_name\": \"sharma\"}",
+        "  -> BOOKING_NOT_FOUND",
+        "get_booking {\"pnr\": \"SBB7K2P\", \"last_name\": \"sharma\"}",
+        "  -> BOOKING_NOT_FOUND",
+        "get_booking {\"pnr\": \"SBB7K2P\", \"last_name\": \"sharma\"}",
+        "  -> BOOKING_NOT_FOUND",
+        "end_call {\"called_fun\": \"end_call\", \"reason\": \"user_wants_person\"}",
+        "  -> ok"
+      ]
     }
   ]
 }

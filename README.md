@@ -12,6 +12,7 @@ Mock API and mock data. Not affiliated with or endorsed by IndiGo.
 | Test log | [evals/test-log.md](evals/test-log.md) |
 | Prompt | [agent/prompt.md](agent/prompt.md) |
 | Tool JSON | [agent/tools.json](agent/tools.json) (keys replaced with placeholders) |
+| Demo recording (59 s) | https://raghavgombar42.github.io/mrs4-voice-agent/docs/demo-call.mp3 |
 | Decisions | [docs/DECISIONS.md](docs/DECISIONS.md) |
 | Agent ID | `512c0618-5e2c-47cb-ac47-46bd8a01c905` |
 
@@ -21,4 +22,6 @@ Mock API and mock data. Not affiliated with or endorsed by IndiGo.
 3. Run `node agent/build-agent.mjs`. It creates or updates the agent, reads it back and checks what was saved.
 
 ## Status
-Voice testing in progress: 7 of 9 tests passed over 4 calls. Failures and fixes are in the test log.
+12 voice calls. 11 of 22 cases run by voice, 10 passed on their latest run. Open failure: a misheard PNR can take three lookups instead of two. 10 cases have not been run. Details are in the test log.
+
+One-page summary with the prompt, tool JSON and test log: [one-pager](one-pager/).
