@@ -36,11 +36,12 @@ p{margin:0 0 12px}a{color:#24508f}svg text{font-family:"Segoe UI",sans-serif}
 <p style="margin-top:.3in"><b>Why now:</b> the passenger can talk naturally instead of pressing keys, and the agent can act in the booking system during the call.</p></section>
 
 <section><h1>Hear it work: one call takes a passenger from bad news to a confirmed seat</h1>
-<div class="c"><div style="flex:1.5"><p><b>Agent:</b> I'm an AI assistant calling from IndiGo customer support, with an important update about your flight booking. May I have your PNR, please?</p>
-<p><b>Passenger:</b> S B 7 K 2 P. Sharma.</p><p><b>Agent:</b> I'm so sorry, Neha. Your flight to Bengaluru is cancelled. May I go through the other flights?</p>
-<p><b>Passenger:</b> The early one on Friday.</p><p><b>Agent:</b> That's 6E 453, Friday, 25 December at 6:10 AM. Shall I move you to this flight?</p><p><b>Passenger:</b> Yes, please.</p></div>
-<div><span class="k">Live call link</span><p><a href="https://raghavgombar42.github.io/mrs4-voice-agent/" style="color:#24508f">raghavgombar42.github.io/<br>mrs4-voice-agent</a><br><span style="font-size:16px">Opens without a login. First full call: <span class="t p">PENDING</span></span></p><span class="k" style="margin-top:.3in">60-second recording</span><p><span class="t p">PENDING</span> first successful call</p></div></div>
-<div class="f">Script of the designed call, using mock booking SB7K2P. It will be replaced by a real transcript.</div></section>
+<div class="c"><div style="flex:1.5"><span class="t m">REAL TEXT CHAT, 23 DEC, 11:15</span><p style="margin-top:12px"><b>Passenger:</b> The early flight on Friday.</p>
+<p><b>Agent:</b> I have found that flight, which is 6E 453 on Friday, 25 December at 6:10 AM. Shall I move you to this flight?</p>
+<p><b>Passenger:</b> Maybe</p><p><b>Agent:</b> No problem, take your time. Would you like to move to flight 6E 453 on Friday, 25 December at 6:10 AM?</p>
+<p><b>Passenger:</b> Yes, go ahead.</p><p><b>Agent:</b> You are now booked on flight 6E 453 on Friday, 25 December at 6:10 AM, and your seat is 1 4 C.</p></div>
+<div><span class="k">Live call link</span><p><a href="https://raghavgombar42.github.io/mrs4-voice-agent/" style="color:#24508f">raghavgombar42.github.io/<br>mrs4-voice-agent</a><br><span style="font-size:16px">Opens without a login. First voice call: <span class="t p">PENDING</span></span></p><span class="k" style="margin-top:.3in">60-second recording</span><p><span class="t p">PENDING</span> first successful voice call</p></div></div>
+<div class="f">Excerpt, word for word, from a text chat with the live agent using mock booking SB7K2P. A voice call will replace it.</div></section>
 
 <section><h1>The agent can change a booking only after it verifies, offers and hears a clear yes</h1>
 <svg viewBox="-2 0 1124 440" width="100%" role="img" aria-label="Decision flow: open; get_booking and details match; explain and offer flights; passenger picks one; clear yes; rebook once. Branches: no match, declines all then refund, maybe, flight full, and handoff that ends the call">
@@ -70,9 +71,9 @@ p{margin:0 0 12px}a{color:#24508f}svg text{font-family:"Segoe UI",sans-serif}
 
 <section><h1>We judge the agent on 22 calls, including the ones built to break it</h1>
 <div class="c"><div><span class="n">22</span>test cases: 14 from the brief, 8 added for refunds first, rule-breaking, interruptions and silence</div>
-<div><span class="n">0 of 22</span>agent tests run so far. Pass or fail for each will go here <span class="t p">PENDING</span></div>
+<div><span class="n">2 of 3</span>passed in text chat <span class="t m">MEASURED</span><br>19 not run yet. Voice calls: <span class="t p">PENDING</span></div>
 <div><span class="n">Reply time</span>median and worst, both Bolna's figures and what the caller waits <span class="t p">PENDING</span></div></div>
-<p style="margin-top:.45in;max-width:10.6in"><b>Checked so far:</b> <span class="t m">MEASURED</span> the airline API returned the expected answer for a match, a wrong name, an unknown PNR, a full flight, a rebooking and a refund. These were direct API checks, not agent calls.</p></section>
+<p style="margin-top:.45in;max-width:10.6in"><b>What failed:</b> asked for a refund, the agent never read out the other flights before refunding. We changed the rule so it must read them out first. Rerun: <span class="t p">PENDING</span></p><p style="max-width:10.6in"><b>What passed:</b> a full rebooking, and "maybe" did not trigger a booking.</p></section>
 
 <section style="padding-top:.55in"><h1 style="margin-bottom:.22in">If the agent settles 6 in 10 calls, support costs an estimated 34.1% less</h1>
 <div style="display:flex;gap:.45in;align-items:flex-start"><svg viewBox="0 0 760 265" style="flex:2.35" role="img" aria-label="Monthly cost for one lakh calls: people only 48 lakh rupees, with the agent 31.65 lakh rupees">
