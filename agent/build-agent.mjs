@@ -29,7 +29,7 @@ const tools = [
     "Use this first, as soon as the caller has told you their PNR and last name. It verifies the booking and returns the flight and its status. Only if the error is BOOKING_NOT_FOUND, ask the caller to spell the PNR and last name again.",
     { pnr: str("6-character PNR, letters and digits, for example SB7K2P. Remove spaces."), last_name: str("Passenger's surname only, never the full name.") }),
   tool("get_alternative_flights", "GET", "/alternatives", "Let me look for other flights for you.",
-    "Use this after get_booking shows the flight is cancelled, to find other flights. Offer only options with seats_left above 0, then let the caller choose.",
+    "Use this after get_booking shows the flight is cancelled, as soon as the caller agrees to hear other flights or asks for a refund. Do not ask permission first. Offer only options with seats_left above 0, then let the caller choose.",
     { pnr: samePnr }),
   tool("rebook_flight", "POST", "/rebook", "One moment while I request that flight.",
     "Use this only after you read back one option from get_alternative_flights and the caller said a clear yes to it. Maybe is not a yes. If the error is OPTION_FULL, nothing was booked: offer the flights in available and get a new yes before using it again. Never use it after a successful rebooking or refund, or after a rebook or refund whose result is unknown.",

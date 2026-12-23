@@ -36,7 +36,7 @@
   },
   {
     "name": "get_alternative_flights",
-    "description": "Use this after get_booking shows the flight is cancelled, to find other flights. Offer only options with seats_left above 0, then let the caller choose.",
+    "description": "Use this after get_booking shows the flight is cancelled, as soon as the caller agrees to hear other flights or asks for a refund. Do not ask permission first. Offer only options with seats_left above 0, then let the caller choose.",
     "pre_call_message": "Let me look for other flights for you.",
     "key": "custom_task",
     "parameters": {
