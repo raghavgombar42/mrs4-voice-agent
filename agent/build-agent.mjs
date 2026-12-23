@@ -42,7 +42,7 @@ const tools = [
 const prompt = readFileSync(here("prompt.md"), "utf8");
 const agent_config = {
   agent_name: NAME, agent_type: "other", webhook_url: null,
-  agent_welcome_message: "Hello, I'm an AI assistant calling from IndiGo customer support, with an important update about your flight booking. May I have your six-character PNR, please?",
+  agent_welcome_message: "Hello, this is Shreya, an AI assistant calling from IndiGo customer support, with an important update about your flight booking. May I have your six-character PNR, please?",
   tasks: [{
     task_type: "conversation",
     toolchain: { execution: "parallel", pipelines: [["transcriber", "llm", "synthesizer"]] },
