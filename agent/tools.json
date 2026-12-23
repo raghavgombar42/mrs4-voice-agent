@@ -101,7 +101,7 @@
   },
   {
     "name": "refund_booking",
-    "description": "Use this only when the caller declined all alternative flights and clearly said yes to a full refund. Never use it after a successful rebooking or refund, or after a rebook or refund whose result is unknown.",
+    "description": "Use this only after you read out the available flights from get_alternative_flights, the caller declined all of them, and then clearly said yes to a full refund of the stated amount. Never use it after a successful rebooking or refund, or after a rebook or refund whose result is unknown.",
     "pre_call_message": "One moment while I submit your refund request.",
     "key": "custom_task",
     "parameters": {

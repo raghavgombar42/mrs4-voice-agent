@@ -35,7 +35,7 @@ const tools = [
     "Use this only after you read back one option from get_alternative_flights and the caller said a clear yes to it. Maybe is not a yes. If the error is OPTION_FULL, nothing was booked: offer the flights in available and get a new yes before using it again. Never use it after a successful rebooking or refund, or after a rebook or refund whose result is unknown.",
     { pnr: samePnr, option_id: str("Option the caller chose, exactly as returned, for example OPT-1.") }),
   tool("refund_booking", "POST", "/refund", "One moment while I submit your refund request.",
-    "Use this only when the caller declined all alternative flights and clearly said yes to a full refund. Never use it after a successful rebooking or refund, or after a rebook or refund whose result is unknown.",
+    "Use this only after you read out the available flights from get_alternative_flights, the caller declined all of them, and then clearly said yes to a full refund of the stated amount. Never use it after a successful rebooking or refund, or after a rebook or refund whose result is unknown.",
     { pnr: samePnr }),
 ];
 
@@ -60,7 +60,7 @@ const agent_config = {
       noise_cancellation_level: 70, optimize_latency: true,
       check_if_user_online: true, trigger_user_online_message_after: 10, check_user_online_message: "Hello, are you still there?",
       hangup_after_LLMCall: true,
-      call_cancellation_prompt: "Decide if this call is complete, looking at the assistant's latest message. It is complete if that message is (1) a handoff statement that tells the passenger to contact IndiGo customer support and asks no question, or (2) a closing sentence after the passenger said they need nothing else, is the wrong person, or cannot talk now. It is not complete if the latest message asks a question, a tool is running or its result has not been read out, or a flight or refund is still being chosen or confirmed.",
+      call_cancellation_prompt: "Decide if this call is complete, looking at the assistant's latest message. It is complete if that message is (1) a handoff statement that tells the passenger to contact IndiGo customer support and asks no question, or (2) a closing sentence after the passenger said they need nothing else, is the wrong person, is driving, or cannot talk now. It is not complete if the latest message asks a question, a tool is running or its result has not been read out, or a flight or refund is still being chosen or confirmed.",
       call_hangup_message: "Thank you for your time. Goodbye.",
     },
   }],

@@ -13,5 +13,7 @@
 | Gemma 4, not GPT-4.1 mini | GPT-4.1 mini stops on Bolna on 31 Dec 2026. Gemma 4 made 6 of 6 correct tool calls in the practice build | Smaller model |
 | Interrupt after 1 word, linear delay 500 ms | The practice agent talked over the caller and jumped in on pauses | A cough may stop it; slightly slower replies |
 | Simulated handoff: say the reason, refer to customer support, end the call | Mesa's team said Transfer Call is not required, and Bolna's docs describe it only for phone and SIP calls. A false "I'm transferring you" would be worse than an honest referral | The passenger has to contact support themselves |
+| End the call at once if the passenger is driving | Safety comes before finishing the task | That passenger must contact support later |
+| A refund needs the flights read out first, even if the passenger opens with "refund me" | The pack allows a refund only after all options are declined. Looking flights up silently is not offering them | A slightly longer refund call |
 | No knowledge base, Telegram, email or second language | The pack does not ask for them | Breadth |
 | Public web-call page instead of Bolna's Share link | The Share link asked for a login in a private window | A small page to maintain |
