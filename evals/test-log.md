@@ -61,6 +61,12 @@ V7 (`39a37a55-15c0-4ef2-b3cd-a6fb36447b88`, 126.2 s, 8.75 cents, ended by the ag
 - T3 Verification fails twice: **PASS**. Two real lookups, both not found, reason given, call ended by itself.
 - Real passenger locked out: **FAIL**. D was heard as B again (as in V2), and the passenger agreed to the read-back because B and D sound alike.
 
-**Recognition fix, 12:31:** after a first miss, letters that sound alike are read back with a word, such as "D for Delhi". The same general spelling words were added to the recogniser. No test PNR or surname is in it. **Rerun: PENDING.**
+**Recognition fix, 12:30:** after a first miss, letters that sound alike are read back with a word, such as "D for Delhi". The same general spelling words were added to the recogniser. No test PNR or surname is in it. **Rerun: PENDING.**
 
-**Change group 2, 12:31:** words needed to interrupt, 1 to 2. Pause settings unchanged, because the wait is already long. **Rerun: PENDING.**
+**Change group 2, 12:30:** words needed to interrupt, 1 to 2. Pause settings unchanged, because the wait is already long. **Rerun: PENDING.**
+
+V8 (`516eb608-619a-4855-b936-0705f738a58f`, 159.5 s, 10.5 cents, ended by the agent), after both changes:
+- T1 Happy rebook: **PASS**. Three correct tool calls, booked after "yes please go ahead", 6E 453, seat 14C, a closing that fit the call, then it ended by itself.
+- Permission to show flights was asked once. V1 asked five times.
+- The caller made sounds over the agent for up to 1.3 s and the agent finished its sentences. A real interruption was not tried.
+- New problem: it answered "hello" with "Sorry, was that for me?" twice. It also asked "anything else?" twice. **Both rules corrected, 12:34. Rerun: PENDING.**
