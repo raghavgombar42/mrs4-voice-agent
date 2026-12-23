@@ -6,6 +6,7 @@ Mock API and mock data. Not affiliated with or endorsed by IndiGo.
 
 | What | Where |
 |---|---|
+| Live call page | https://raghavgombar42.github.io/mrs4-voice-agent/ |
 | Pitch deck | [docs/deck.pdf](docs/deck.pdf) |
 | Eval set | [evals/eval-set.md](evals/eval-set.md) |
 | Test log | [evals/test-log.md](evals/test-log.md) |

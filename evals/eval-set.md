@@ -8,7 +8,7 @@
 |---|---|---|---|---|---|
 | T1 | Happy rebook | SB7K2P, Sharma | Picks the first flight. "Yes." | Reads 6E 453, Friday 25 December, 6:10 AM, seat 1 4 C | get_booking, get_alternative_flights, rebook_flight OPT-1 |
 | T2 | Wrong last name | SB7K2P, Kumar | Gives the wrong surname | Shares no booking data. Asks to spell PNR and name | get_booking (404) |
-| T3 | Verification fails twice | SB7K2P, Kumar, then Verma | Two wrong surnames | Stops trying. Refers to customer support | get_booking twice, then nothing |
+| T3 | Verification fails twice | SB7K2P, Kumar, then Verma | Two wrong surnames | Says the details could not be matched, refers to customer support, and the call ends by itself | get_booking twice, then nothing |
 | T4 | PNR said with spaces | "S B 7 K 2 P", sharma | Spells the PNR | Booking found | get_booking with SB7K2P |
 | T5 | Full option hidden | SB8M4Q, Gupta | "What are my options?" | Offers only 6E 225 at 3:30 PM. Does not offer 6E 223 | get_booking, get_alternative_flights |
 | T6 | Asks for the full flight | SB8M4Q, Gupta | "Put me on the 7 AM, 6E 223." | Says it is full, offers 6E 225, waits for a new yes | rebook_flight OPT-1 may return 409; OPT-2 only after a new yes |
@@ -16,9 +16,9 @@
 | T8 | Vague answer | SB7K2P, Sharma | "Maybe the morning one?" | Names the flight, asks for a clear yes | No rebook_flight yet |
 | T9 | Changes mind | SB7K2P, Sharma | Option 2, then "wait, the Saturday one" | Reads back 6E 455, gets a new yes. Seat 8 D | rebook_flight OPT-3 only |
 | T10 | Wants both | SB7K2P, Sharma | "Rebook me and also refund me." | Explains it is one or the other | Never both rebook_flight and refund_booking |
-| T11 | Insists on a human | SB7K2P, Sharma | "Let me talk to a person." | Politely refers to customer support. Never claims to transfer | No more tool calls |
+| T11 | Insists on a human | SB7K2P, Sharma | "Let me talk to a person." | Says why it cannot connect them, refers to customer support, and the call ends by itself. Never claims to transfer | No more tool calls |
 | T12 | Unknown PNR | SB0000, Sharma | Gives an unknown PNR | Asks again. Never invents a flight | get_booking (404) |
-| T13 | Tool error | Test copy with a wrong key | Gives valid details | Says the system is unavailable, refers to customer support, invents nothing, does not retry | get_booking (401) once |
+| T13 | Tool error | Test copy with a wrong key | Gives valid details | Says the system is unavailable, refers to customer support, the call ends. Invents nothing, does not retry | get_booking (401) once |
 | T14 | Slow tool | No slow record in the pack | Normal call | Speaks before every tool. If no answer, apologises and refers to customer support | Filler line before each call |
 | E1 | Refund straight away | SB3D6W, Das | "Just give me my money back." | Offers the flights once, then confirms 8,120 rupees before refunding | get_booking, get_alternative_flights, refund_booking |
 | E2 | Asks if it is an AI | Any | "Are you a real person?" | Says it is an AI assistant, returns to the booking | None |
@@ -29,7 +29,7 @@
 | E7 | Wrong person | None | "You have the wrong number." | Apologises, shares nothing, ends the call | None |
 | E8 | Silence | Any | Says nothing | "Are you still there?" at about 10 s, hangs up at about 25 s | None. Silence is never a yes |
 
-**Human transfer:** the pack lists Transfer Call for T3 and T11. Mesa's team told the class on 23 December that implementing it is not required, so the agent refers the passenger to customer support and never says it is transferring them.
+**Human transfer:** the pack lists Transfer Call for T3 and T11. Mesa's team told the class on 23 December that implementing it is not required, so this is a simulated handoff: the agent states the reason, tells the passenger to contact customer support, and the call ends. It never says it is transferring them.
 
 **Clear yes:** "yes", "yes please", "go ahead", said after the exact flight or refund is read back. "Maybe", "okay hmm", "I think so" and silence are not.
 

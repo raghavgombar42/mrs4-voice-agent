@@ -39,7 +39,7 @@ p{margin:0 0 12px}svg text{font-family:"Segoe UI",sans-serif}
 <div class="c"><div style="flex:1.5"><p><b>Agent:</b> I'm an AI assistant calling from IndiGo customer support, with an important update about your flight booking. May I have your PNR, please?</p>
 <p><b>Passenger:</b> S B 7 K 2 P. Sharma.</p><p><b>Agent:</b> I'm so sorry, Neha. Your flight to Bengaluru is cancelled. May I go through the other flights?</p>
 <p><b>Passenger:</b> The early one on Friday.</p><p><b>Agent:</b> That's 6E 453, Friday, 25 December at 6:10 AM. Shall I move you to this flight?</p><p><b>Passenger:</b> Yes, please.</p></div>
-<div><span class="k">Live call link</span><p><span class="t p">PENDING</span> added after the first voice test</p><span class="k" style="margin-top:.3in">60-second recording</span><p><span class="t p">PENDING</span> testing starts 11:20</p></div></div>
+<div><span class="k">Live call link</span><p><a href="https://raghavgombar42.github.io/mrs4-voice-agent/" style="color:#24508f">raghavgombar42.github.io/<br>mrs4-voice-agent</a><br><span style="font-size:16px">Opens without a login. First full call: <span class="t p">PENDING</span></span></p><span class="k" style="margin-top:.3in">60-second recording</span><p><span class="t p">PENDING</span> testing starts 11:20</p></div></div>
 <div class="f">Script of the designed call, using mock booking SB7K2P. It will be replaced by a real transcript.</div></section>
 
 <section><h1>The agent can change a booking only after it verifies, offers and hears a clear yes</h1>
@@ -52,7 +52,7 @@ p{margin:0 0 12px}svg text{font-family:"Segoe UI",sans-serif}
 <g fill="#f4dfc6" stroke="#b4652a" stroke-width="1.5"><rect x="120" y="217" width="300" height="150"/><rect x="500" y="217" width="240" height="150"/><rect x="775" y="217" width="345" height="150"/></g>
 <g font-size="18" font-weight="600" fill="#83480f"><text x="138" y="249">1. Details don't match</text><text x="518" y="249">2. Flight is full</text><text x="793" y="249">3. "Maybe", or changes mind</text></g>
 <g font-size="16" fill="#1d2230"><text x="138" y="280">Share nothing. Spell both again.</text><text x="138" y="304">Second failure: customer support.</text><text x="518" y="280">Say so, offer the rest,</text><text x="518" y="304">get a new yes.</text><text x="793" y="280">Not a yes. No action.</text><text x="793" y="304">Read back the new choice and ask again.</text></g>
-<text x="0" y="420" font-size="18" fill="#1d2230">At any point: a passenger who asks for a person is referred to customer support, and the agent makes no more tool calls.</text></svg></section>
+<text x="0" y="420" font-size="18" fill="#1d2230">At any point: a passenger who needs a person hears why and whom to contact, then the call ends. No more tool calls.</text></svg></section>
 
 <section><h1>The model does the talking, but the booking system supplies every fact</h1>
 <svg viewBox="-2 0 1124 330" width="100%" role="img" aria-label="Architecture: passenger, Bolna with speech to text, language model and voice, airline API tools, human">
@@ -62,7 +62,7 @@ p{margin:0 0 12px}svg text{font-family:"Segoe UI",sans-serif}
 <g fill="none" stroke="#1d2230" stroke-width="2"><path d="M165 107H213" marker-start="url(#b)" marker-end="url(#b)"/><path d="M395 107H413" marker-end="url(#b)"/><path d="M575 107H593" marker-end="url(#b)"/><path d="M495 152V223" marker-start="url(#b)" marker-end="url(#b)"/><path d="M777 107H858" marker-end="url(#b)"/></g>
 <g font-size="18" font-weight="600" fill="#1d2230" text-anchor="middle"><text x="82" y="102">Passenger</text><text x="315" y="102">Speech to text</text><text x="495" y="102">LLM</text><text x="675" y="102">Voice</text><text x="495" y="260">Airline API (Mesa sandbox, mock data)</text><text x="990" y="102">Customer support</text></g>
 <g font-size="14.5" fill="#4b4a43" text-anchor="middle"><text x="82" y="127">Web or phone call</text><text x="315" y="127">Deepgram nova-3</text><text x="495" y="127">Gemma 4 26B</text><text x="675" y="127">Sarvam bulbul v3</text><text x="495" y="288">get_booking, get_alternative_flights, rebook_flight, refund_booking</text><text x="990" y="127">Passenger is referred</text></g></svg>
-<div class="c" style="margin-top:.25in"><div><span class="k">API answers in 0.30-0.37 s</span><span class="t m">MEASURED</span> 6 direct write requests, 23 Dec</div><div><span class="k">Every error has its own reply</span>No match, full flight, missing detail, system down</div><div><span class="k">A person when needed</span>The agent refers the passenger to customer support. Live transfer is not built</div></div></section>
+<div class="c" style="margin-top:.25in"><div><span class="k">API answers in 0.30-0.37 s</span><span class="t m">MEASURED</span> 6 direct write requests, 23 Dec</div><div><span class="k">Every error has its own reply</span>No match, full flight, missing detail, system down</div><div><span class="k">A person when needed</span>It says why, refers the passenger to customer support and ends the call</div></div></section>
 
 <section><h1>We judge the agent on 22 calls, including the ones built to break it</h1>
 <div class="c"><div><span class="n">22</span>test cases: 14 from the brief, 8 added for refunds first, rule-breaking, interruptions and silence</div>

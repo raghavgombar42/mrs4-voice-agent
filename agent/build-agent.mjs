@@ -60,7 +60,7 @@ const agent_config = {
       noise_cancellation_level: 70, optimize_latency: true,
       check_if_user_online: true, trigger_user_online_message_after: 10, check_user_online_message: "Hello, are you still there?",
       hangup_after_LLMCall: true,
-      call_cancellation_prompt: "End the call only if the assistant has already said goodbye and the passenger has nothing more to ask. Never end it while a question is open, a tool is running, or a flight or refund is being confirmed.",
+      call_cancellation_prompt: "Decide if this call is complete, looking at the assistant's latest message. It is complete if that message is (1) a handoff statement that tells the passenger to contact IndiGo customer support and asks no question, or (2) a closing sentence after the passenger said they need nothing else, is the wrong person, or cannot talk now. It is not complete if the latest message asks a question, a tool is running or its result has not been read out, or a flight or refund is still being chosen or confirmed.",
       call_hangup_message: "Thank you for your time. Goodbye.",
     },
   }],
