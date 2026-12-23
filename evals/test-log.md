@@ -21,7 +21,7 @@ Execution IDs: C1 `d5f1c942-8355-40b2-a35a-5bb793a66a00`, C2 `bce758f1-db8f-484d
 **Fix for C3:** step 3 and the tool description now say to look up flights at once on a refund request, without asking. **Rerun: PENDING.**
 
 ## Voice calls
-MEASURED. Run by Raghav on the public call page, 23 December 2026. Results come from Bolna's transcripts and tool logs. Nobody has yet reported on tone or talking over the caller.
+MEASURED. Run by Raghav on the public call page, 23 December 2026. Results come from Bolna's transcripts and tool logs. V1-V5 ran on the version tagged `v1-first-voice-tests`, plus the handoff fix for V5. Nobody has yet reported on tone or talking over the caller.
 
 | # | Execution ID | Seconds | Cents | Ended by |
 |---|---|---|---|---|
@@ -50,3 +50,9 @@ MEASURED. Run by Raghav on the public call page, 23 December 2026. Results come 
 V5 (`dd0acb79-d1da-4b6a-900a-9893898cc5ca`, 37.2 s, 3.5 cents) tests nothing in the set: the caller asked for Hindi, the agent said it can only help in English, and the caller hung up before verifying.
 
 **Fix 1, for T11, 12:06:** the handoff rule said "use no tool in that turn", but ending the call is a tool. It now says to end the call right after the statement. **Rerun: PENDING.**
+
+**Change group 1, 12:21-12:24:** verification, handoff, flow and goodbye rules.
+
+V6 (`ee3da960-34b4-44da-9981-b1028e6d5af0`, 124.4 s, 8.75 cents, ended by the 25 s silence limit), T3 rerun: **FAIL**. Good: an incomplete PNR made no lookup and was not counted as a failure, and the first real failure was read back. Bad: after the second surname it asked "Is that right?" instead of looking it up. The passenger stayed silent, so only one lookup was made and no handoff was given.
+
+**Group 1 correction, 12:29:** no more confirming before a lookup. A misheard PNR is caught by the read-back after the first miss. **Rerun: PENDING.**

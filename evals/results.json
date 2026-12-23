@@ -1,11 +1,11 @@
 {
   "total": {
-    "calls": 4,
-    "cost_cents": 57.75,
+    "calls": 6,
+    "cost_cents": 70,
     "bolna_hop_ms": {
-      "turns": 61,
-      "median": 394,
-      "p95": 1819,
+      "turns": 68,
+      "median": 390,
+      "p95": 1948,
       "worst": 2381
     }
   },
@@ -108,6 +108,41 @@
         "  -> BOOKING_NOT_FOUND",
         "end_call {\"called_fun\": \"end_call\", \"reason\": \"verification_failed_twice\"}",
         "  -> ok"
+      ]
+    },
+    {
+      "id": "dd0acb79-d1da-4b6a-900a-9893898cc5ca",
+      "started": "2026-12-23T06:39:48.113174",
+      "provider": "web-call",
+      "seconds": 37.2,
+      "cost_cents": 3.5,
+      "ended": "Normal hangup",
+      "status": "completed",
+      "bolna_hop_ms": {
+        "turns": 2,
+        "median": 158,
+        "p95": 2370,
+        "worst": 2370
+      },
+      "tools": []
+    },
+    {
+      "id": "ee3da960-34b4-44da-9981-b1028e6d5af0",
+      "started": "2026-12-23T06:54:47.876343",
+      "provider": "web-call",
+      "seconds": 124.4,
+      "cost_cents": 8.75,
+      "ended": "Normal hangup",
+      "status": "completed",
+      "bolna_hop_ms": {
+        "turns": 5,
+        "median": 384,
+        "p95": 1202,
+        "worst": 1202
+      },
+      "tools": [
+        "get_booking {\"pnr\": \"SB7K2P\", \"last_name\": \"Kumar\"}",
+        "  -> BOOKING_NOT_FOUND"
       ]
     }
   ]
