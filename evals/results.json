@@ -1,7 +1,7 @@
 {
   "total": {
-    "calls": 10,
-    "cost_cents": 103.25,
+    "calls": 11,
+    "cost_cents": 105,
     "bolna_hop_ms": {
       "turns": 97,
       "median": 389,
@@ -242,6 +242,22 @@
         "end_call {\"called_fun\": \"end_call\", \"reason\": \"task_fulfilled\"}",
         "  -> ok"
       ]
+    },
+    {
+      "id": "9f709bed-cd32-4fad-b093-e976f44cf79b",
+      "started": "2026-12-23T07:25:56.635469",
+      "provider": "web-call",
+      "seconds": 1.8,
+      "cost_cents": 1.75,
+      "ended": "Normal hangup",
+      "status": "completed",
+      "bolna_hop_ms": {
+        "turns": 0,
+        "median": null,
+        "p95": null,
+        "worst": null
+      },
+      "tools": []
     }
   ]
 }

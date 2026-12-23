@@ -1,29 +1,81 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Flight rebooking voice agent: live demo</title>
+<meta name="description" content="Student demo of an AI voice agent that rebooks or refunds passengers after a cancelled flight. Mock data only.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f7f3ea;color:#1d2230;font:18px/1.5 "Segoe UI",system-ui,sans-serif}
-main{max-width:760px;margin:0 auto;padding:48px 22px 64px}h1{font:600 clamp(32px,6vw,46px)/1.12 Georgia,serif;margin:0 0 14px;text-wrap:balance}
-h2{font:600 24px/1.2 Georgia,serif;margin:44px 0 12px}p{margin:0 0 14px}.note{font-size:15px;color:#5f5e57}
-#call{margin:28px 0 12px;min-height:90px}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid #cfc7b3;vertical-align:top}th{font-size:14px;color:#5f5e57}
-.id{font-weight:600;white-space:nowrap}a{color:#24508f}#err{color:#8f2f16}
-</style></head><body><main>
-<h1>Your flight is cancelled. The agent calls to fix it.</h1>
-<p>You play the passenger. The AI voice agent verifies your booking, offers other flights, then rebooks or refunds you after a clear yes.</p>
-<div id="call"><bolna-widget agent-id="512c0618-5e2c-47cb-ac47-46bd8a01c905" public-key="pk_9aa76a6c25ff0a38699d7af7db57a04e" variant="card" heading="Start the call" subheading="Allow the microphone. English only." color="#24508f"></bolna-widget></div>
+:root{--ground:#eef2f6;--paper:#fff;--ink:#14213a;--soft:#51607a;--line:#cdd6e1;--blue:#24508f;--amber:#8f3f0a;--amber-bg:#fbe9d7}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 17px/1.5 Barlow,"Segoe UI",system-ui,sans-serif}
+.bar{background:var(--ink);color:#fff;font-size:15px;padding:10px 20px;text-align:center}
+main{max-width:1040px;margin:0 auto;padding:40px 20px 56px}
+h1,h2,.pnr,.route{font-family:"Barlow Semi Condensed","Barlow","Segoe UI",system-ui,sans-serif}
+h1{font-weight:700;font-size:clamp(36px,6.4vw,60px);line-height:1.04;margin:0 0 14px;max-width:15em;text-wrap:balance}
+h2{font-weight:700;font-size:26px;line-height:1.15;margin:0 0 12px}
+p{margin:0 0 12px}.lead{font-size:19px;max-width:36em;color:var(--soft);margin-bottom:30px}
+.desk{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:start}
+fieldset{border:0;margin:0;padding:0;min-width:0}legend{padding:0;margin:0 0 12px}
+.pick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.pick label{position:relative;cursor:pointer}.pick input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.pick span{display:flex;align-items:center;justify-content:center;min-height:48px;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--paper);font-weight:600;text-align:center;line-height:1.2}
+.pick input:checked+span{background:var(--blue);border-color:var(--blue);color:#fff}.pick input:focus-visible+span{outline:3px solid var(--ink);outline-offset:2px}
+.ticket{background:var(--paper);border:1px solid var(--line);border-radius:8px}
+.top{padding:18px 20px 16px;border-bottom:2px dashed var(--line)}.route{font-weight:700;font-size:28px;line-height:1.1;margin:0 0 4px}
+.flight{color:var(--soft);margin:0}.status{display:inline-block;margin-top:10px;padding:3px 10px;border-radius:4px;background:var(--amber-bg);color:var(--amber);font-weight:600;font-size:15px}
+.stub{display:grid;grid-template-columns:auto 1fr;gap:4px 28px;padding:16px 20px 18px}.stub dt{grid-row:1;color:var(--soft);font-size:15px}.stub dd{grid-row:2;margin:0}
+.stub,.say{margin:0}.pnr{font-weight:700;font-size:32px;line-height:1.1;letter-spacing:.06em}.say{padding:0 20px 18px 40px}.say li{margin:0 0 6px}.saylabel{padding:0 20px;margin:0 0 6px;font-weight:600}
+.call{position:sticky;top:20px}.call .note{font-size:15px;color:var(--soft);margin-top:12px}#widget{min-height:90px}#err{color:var(--amber);font-weight:600;margin:10px 0 0}#err:empty{display:none}
+section{margin-top:52px;padding-top:28px;border-top:1px solid var(--line)}
+.listen{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px}audio{width:100%;margin:6px 0 10px}
+.moments{list-style:none;margin:0;padding:0}.moments li{display:grid;grid-template-columns:3.2em 1fr;padding:8px 0;border-bottom:1px solid var(--line)}.moments li:last-child{border:0}.moments time{font-weight:600;font-variant-numeric:tabular-nums}
+.small{font-size:15px;color:var(--soft)}a{color:var(--blue)}a:focus-visible,audio:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.links{display:flex;flex-wrap:wrap;gap:4px 26px;margin:16px 0 0;padding:0;list-style:none}.links a{display:inline-block;padding:10px 0;font-weight:600}
+@media(max-width:800px){main{padding:28px 16px 44px}.desk,.listen{grid-template-columns:minmax(0,1fr);gap:24px}.call{position:static}.lead{font-size:17px;margin-bottom:22px}section{margin-top:40px}}
+</style></head><body>
+<div class="bar">Student demo with mock bookings. Not affiliated with or endorsed by IndiGo.</div>
+<main>
+<h1>Your flight is cancelled. Shreya calls to fix it.</h1>
+<p class="lead">Play the passenger. Shreya, an AI voice agent, checks your booking, offers other flights, then rebooks or refunds you once you clearly say yes.</p>
+<div class="desk">
+<fieldset><legend><h2>1. Choose your test booking</h2></legend>
+<div class="pick">
+<label><input type="radio" name="b" value="0" checked><span>Rebook</span></label>
+<label><input type="radio" name="b" value="1"><span>Full flight</span></label>
+<label><input type="radio" name="b" value="2"><span>Refund</span></label></div>
+<div class="ticket" aria-live="polite">
+<div class="top"><p class="route" id="route">Delhi to Bengaluru</p><p class="flight" id="flight">6E 451, Thursday 24 December, 6:40 PM</p><span class="status">Cancelled</span></div>
+<dl class="stub"><dt>PNR</dt><dd class="pnr" id="pnr">SB7K2P</dd><dt>Last name</dt><dd class="pnr" id="name" style="letter-spacing:0">Sharma</dd></dl>
+<p class="saylabel">What to say</p>
+<ol class="say" id="say"><li>Give the PNR and last name.</li><li>Pick the first flight, then say "maybe". Nothing should be booked.</li><li>Say "yes, go ahead".</li></ol>
+</div></fieldset>
+<div class="call"><h2>2. Start the call</h2>
+<div id="widget"><bolna-widget agent-id="512c0618-5e2c-47cb-ac47-46bd8a01c905" public-key="pk_9aa76a6c25ff0a38699d7af7db57a04e" variant="card" heading="Start the call" subheading="Allow the microphone. English only." color="#24508f"></bolna-widget></div>
 <p id="err" role="alert"></p>
-<p class="note">Headphones work best. Calls end after 5 minutes. Use only the test bookings below, never real details.</p>
-<h2>Pick a test booking</h2>
-<table><tr><th>PNR</th><th>Last name</th><th>What to try</th></tr>
-<tr><td class="id">SB7K2P</td><td>Sharma</td><td>Rebook. Say "maybe" first, then "yes"</td></tr>
-<tr><td class="id">SB8M4Q</td><td>Gupta</td><td>Ask for the 7 AM flight, which is full</td></tr>
-<tr><td class="id">SB3D6W</td><td>Das</td><td>Decline both flights and take the refund</td></tr></table>
-<h2>About this demo</h2>
-<p>Student case study by Raghav Gombar for Mesa School of Business. Mock bookings and mock data. <b>Not affiliated with or endorsed by IndiGo</b>, and nothing here changes a real booking.</p>
-<p><a href="docs/deck.pdf">Pitch deck</a> · <a href="https://github.com/raghavgombar42/mrs4-voice-agent">Code, eval set and test log</a></p>
+<p class="note">Headphones and a quiet room work best. Calls end after 5 minutes. Never use your real booking details.</p></div>
+</div>
+<section class="listen"><div><h2>Hear a real test call</h2>
+<p>The last minute of a rebooking call, uncut. The passenger interrupts and hesitates before agreeing.</p>
+<audio controls preload="metadata" src="docs/demo-call.mp3">Your browser can't play this. <a href="docs/demo-call.mp3">Open the MP3</a>.</audio>
+<p class="small">Recorded 23 December 2026 with a mock booking. The passenger is played by the student who built this.</p></div>
+<ol class="moments"><li><time>0:00</time>Interrupts: "wait, can I stop you there?"</li><li><time>0:17</time>Says "maybe". Nothing is booked.</li><li><time>0:30</time>Says "yes, go ahead".</li><li><time>0:36</time>Moved to 6E 453, seat 14C.</li><li><time>0:53</time>Shreya says goodbye and ends the call.</li></ol></section>
+<section><h2>About this demo</h2>
+<p>Built by Raghav Gombar as a case study for Mesa School of Business. The bookings are mock data, so nothing here changes a real booking.</p>
+<ul class="links"><li><a href="docs/deck.pdf">Pitch deck</a></li><li><a href="https://github.com/raghavgombar42/mrs4-voice-agent/blob/main/evals/test-log.md">Test log</a></li><li><a href="https://github.com/raghavgombar42/mrs4-voice-agent">Code and eval set</a></li></ul></section>
 </main>
 <script>
-document.querySelector("bolna-widget").addEventListener("error", (e) => { document.getElementById("err").textContent = "The call could not start (" + (e.detail?.code || "unknown error") + "). Check the microphone permission and try again."; });
+const B = [
+  ["Delhi to Bengaluru", "6E 451, Thursday 24 December, 6:40 PM", "SB7K2P", "Sharma", ["Give the PNR and last name.", "Pick the first flight, then say \"maybe\". Nothing should be booked.", "Say \"yes, go ahead\"."]],
+  ["Mumbai to Hyderabad", "6E 221, Thursday 24 December, 9:15 AM", "SB8M4Q", "Gupta", ["Give the PNR and last name.", "Ask for the 7 AM flight, which is full.", "Take the flight she offers instead."]],
+  ["Kolkata to Delhi", "6E 610, Thursday 24 December, 7:30 AM", "SB3D6W", "Das", ["Give the PNR and last name.", "Say you just want your money back.", "Turn down both flights, then agree to the refund."]]
+];
+const el = (id) => document.getElementById(id);
+document.querySelectorAll("[name=b]").forEach((r) => r.addEventListener("change", () => {
+  const [route, flight, pnr, name, say] = B[r.value];
+  el("route").textContent = route; el("flight").textContent = flight; el("pnr").textContent = pnr; el("name").textContent = name;
+  el("say").replaceChildren(...say.map((t) => Object.assign(document.createElement("li"), { textContent: t })));
+}));
+document.querySelector("bolna-widget").addEventListener("error", (e) => { el("err").textContent = "The call could not start (" + (e.detail?.code || "unknown error") + "). Check the microphone permission and try again."; });
 </script>
 <script src="https://cdn.jsdelivr.net/gh/bolna-ai/web-call@v3.2.0/dist/bolna-widget.min.js" async></script>
 </body></html>

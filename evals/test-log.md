@@ -92,4 +92,35 @@ V10 (`8dcdf25c-c267-4290-a4c8-37d98ea2ad63`, 120 s, 7 cents, ended by the agent)
 - Closing: **PASS**. Asked "Is there anything else?", waited, then said goodbye and ended the call. This confirms the V9 correction for a rebooking.
 - Small problem: it answered "my PNR is" with "I'm sorry, was that for me?". Line removed, 12:53. **Rerun: PENDING.**
 
-Change at 12:55, asked for after V9: the passenger can now speak over the goodbye, which cancels the hang-up (`interruptible_hangup_message`). Bolna's docs list no fixed pause after a goodbye. **Not tested by voice: PENDING.** T11 Wants a human: **still PENDING**, not reached in V9 or V10.
+Change at 12:54, asked for after V9: the passenger can now speak over the goodbye, which cancels the hang-up (`interruptible_hangup_message`). Bolna's docs list no fixed pause after a goodbye. **Not tested by voice: PENDING.** T11 Wants a human: **still PENDING**, not reached in V9 or V10.
+
+V11 (`9f709bed-cd32-4fad-b093-e976f44cf79b`, 1.8 s, 1.75 cents): closed from the passenger's side before anyone spoke. **Not a test.**
+
+### Payload and consent check, V9 and V10
+Read again from Bolna's execution logs at 12:59. MEASURED. Every request matched what the passenger said, and no write came before a clear yes.
+
+| Call (start) | Tool | Sent | Returned | What the passenger said just before |
+|---|---|---|---|---|
+| V9 (12:47) | get_booking | SB3D6W, das | 6E 610, cancelled, 8,120 paid | Gave PNR and surname |
+| V9 | get_alternative_flights | SB3D6W | OPT-1 6E 612, OPT-2 6E 614 | "I just want my money back" |
+| V9 | refund_booking | SB3D6W | RF-9698, 8,120 rupees, 5 to 7 working days | Asked "a full refund of 8,120 rupees. Shall I go ahead?", said "yes please go ahead" |
+| V10 (12:51) | get_booking | SB7K2P, sharma | 6E 451, cancelled | Gave PNR and surname |
+| V10 | get_alternative_flights | SB7K2P | OPT-1 6E 453, OPT-2 6E 457, OPT-3 6E 455 | "yes please" |
+| V10 | rebook_flight | SB7K2P, OPT-1 | 6E 453, 25 December, 06:10, seat 14C | "maybe" sent nothing. Asked again with flight, day and time, said "yes go ahead" |
+
+### Latest metrics, 11 calls
+MEASURED unless marked.
+
+| Measure | V1-V4 | V9-V10 (final voice) |
+|---|---|---|
+| Silence the passenger hears, median / worst | 1.5 s / 7.2 s (54 waits) | 1.5 s / 3.2 s (13 waits) |
+| Average length | 237 s | 112 s |
+| Average cost | 14.4 cents | 7 cents |
+
+- Bolna's processing per reply, all calls: median 0.39 s, 95th percentile 1.95 s, worst 2.38 s (97 replies). It leaves out the wait to decide the passenger has finished, and tool time.
+- Average cost over 9 full calls: 11.1 cents, about 10 rupees at 90 rupees to the dollar (rate is an ASSUMPTION). V5 and V11 are left out.
+- Writes: 6 of 6 came after a clear yes (V1, V2, V3, V8, V9, V10).
+- By voice, 11 of 22 cases have been run: 10 passed on their latest run, T11 failed and its rerun is PENDING. T2 passed by text only. Not run: T4, T12, T13, T14, E2, E3, E5, E6, E7, E8.
+- The calls differ in script and are few, so these are signs, not proof of an improvement.
+
+Demo excerpt: `docs/demo-call.mp3`, the last 59 seconds of V10, one continuous cut. Mock booking, passenger played by Raghav.
