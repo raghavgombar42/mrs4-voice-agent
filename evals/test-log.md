@@ -83,4 +83,11 @@ V8 (`516eb608-619a-4855-b936-0705f738a58f`, 159.5 s, 10.5 cents, ended by the ag
 V9 (`4db789bc-7f97-4443-b889-b3baf8c5526e`, 103.1 s, 7 cents, ended by the agent), first call on the final changes:
 - E1 Refund straight away and T7 Declines all: **PASS**. SB3D6W heard correctly first time, both flights read out and declined, 8,120 rupees stated, refunded after "yes please go ahead", RF-9698, spoken goodbye that finished before the call ended.
 - Letter spelling was not needed, so it is still untested.
-- New problem: it read the refund number and ended the call in the same turn, so the passenger could not ask anything and the handoff could not be tested. The passenger also felt unheard when flights were listed. **Both corrected, 12:51. Rerun: PENDING.**
+- New problem: it read the refund number and ended the call in the same turn, so the passenger could not ask anything and the handoff could not be tested. The passenger also felt unheard when flights were listed. **Both corrected, 12:50. Rerun: PENDING.**
+
+V10 (`8dcdf25c-c267-4290-a4c8-37d98ea2ad63`, 120 s, 7 cents, ended by the agent), after the 12:50 fix:
+- T1 Happy rebook: **PASS**. 6E 453, seat 14C, after "yes go ahead".
+- T8 Vague answer, on the final voice: **PASS**. "Maybe" booked nothing. It named the flight and asked again.
+- E4 Interrupts mid-sentence: **PASS, but slow**. It stopped before finishing the list and answered the new question. It went quiet 4.3 s after the first "wait, can I stop you" and 1.2 s after the second.
+- Closing: **PASS**. Asked "Is there anything else?", waited, then said goodbye and ended the call. This confirms the V9 correction for a rebooking.
+- Small problem: it answered "my PNR is" with "I'm sorry, was that for me?". Line removed, 12:53. **Rerun: PENDING.**
