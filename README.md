@@ -7,7 +7,7 @@ Mock API and mock data. Not affiliated with or endorsed by IndiGo.
 | What | Where |
 |---|---|
 | Live call page | https://raghavgombar42.github.io/mrs4-voice-agent/ |
-| Pitch deck | [docs/deck.pdf](docs/deck.pdf) |
+| Pitch deck | https://raghavgombar42.github.io/mrs4-voice-agent/docs/deck.pdf |
 | Eval set | [evals/eval-set.md](evals/eval-set.md) |
 | Test log | [evals/test-log.md](evals/test-log.md) |
 | Prompt | [agent/prompt.md](agent/prompt.md) |
@@ -25,3 +25,6 @@ Mock API and mock data. Not affiliated with or endorsed by IndiGo.
 12 voice calls. 11 of 22 cases run by voice, 10 passed on their latest run. Open failure: a misheard PNR can take three lookups instead of two. 10 cases have not been run. Details are in the test log.
 
 One-page summary with the prompt, tool JSON and test log: [one-pager](one-pager/).
+
+## How this was made
+I used a separate Claude chat for planning and the final deck design, a practice chat the night before, and ChatGPT as a reviewer.
