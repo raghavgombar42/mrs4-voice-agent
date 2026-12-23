@@ -1,15 +1,15 @@
 [
   {
     "name": "get_booking",
-    "description": "Use this first, as soon as the caller has told you their PNR and last name. It verifies the booking and returns the flight and its status. Only if the error is BOOKING_NOT_FOUND, ask the caller to spell the PNR and last name again.",
-    "pre_call_message": "Thank you. One moment while I pull up your booking.",
+    "description": "Use this first, as soon as the caller has told you their PNR and last name. It verifies the booking and returns the flight and its status. Use it only when the PNR has exactly six letters or digits. Use it at most twice on a call that is not yet verified.",
+    "pre_call_message": "Thanks, let me pull that up.",
     "key": "custom_task",
     "parameters": {
       "type": "object",
       "properties": {
         "pnr": {
           "type": "string",
-          "description": "6-character PNR, letters and digits, for example SB7K2P. Remove spaces."
+          "description": "6-character PNR, letters and digits, for example SB7K2P. Remove spaces. Exactly 6 characters."
         },
         "last_name": {
           "type": "string",
@@ -37,7 +37,7 @@
   {
     "name": "get_alternative_flights",
     "description": "Use this after get_booking shows the flight is cancelled, as soon as the caller agrees to hear other flights or asks for a refund. Do not ask permission first. Offer only options with seats_left above 0, then let the caller choose.",
-    "pre_call_message": "Let me look for other flights for you.",
+    "pre_call_message": "Let me see what else is flying.",
     "key": "custom_task",
     "parameters": {
       "type": "object",
@@ -66,7 +66,7 @@
   {
     "name": "rebook_flight",
     "description": "Use this only after you read back one option from get_alternative_flights and the caller said a clear yes to it. Maybe is not a yes. If the error is OPTION_FULL, nothing was booked: offer the flights in available and get a new yes before using it again. Never use it after a successful rebooking or refund, or after a rebook or refund whose result is unknown.",
-    "pre_call_message": "One moment while I request that flight.",
+    "pre_call_message": "Okay, requesting that flight now.",
     "key": "custom_task",
     "parameters": {
       "type": "object",
@@ -102,7 +102,7 @@
   {
     "name": "refund_booking",
     "description": "Use this only after you read out the available flights from get_alternative_flights, the caller declined all of them, and then clearly said yes to a full refund of the stated amount. Never use it after a successful rebooking or refund, or after a rebook or refund whose result is unknown.",
-    "pre_call_message": "One moment while I submit your refund request.",
+    "pre_call_message": "Okay, putting that refund request in now.",
     "key": "custom_task",
     "parameters": {
       "type": "object",

@@ -25,16 +25,16 @@ const tool = (name, method, path, pre_call_message, description, properties) => 
 });
 
 const tools = [
-  tool("get_booking", "GET", "/bookings", "Thank you. One moment while I pull up your booking.",
-    "Use this first, as soon as the caller has told you their PNR and last name. It verifies the booking and returns the flight and its status. Only if the error is BOOKING_NOT_FOUND, ask the caller to spell the PNR and last name again.",
-    { pnr: str("6-character PNR, letters and digits, for example SB7K2P. Remove spaces."), last_name: str("Passenger's surname only, never the full name.") }),
-  tool("get_alternative_flights", "GET", "/alternatives", "Let me look for other flights for you.",
+  tool("get_booking", "GET", "/bookings", "Thanks, let me pull that up.",
+    "Use this first, as soon as the caller has told you their PNR and last name. It verifies the booking and returns the flight and its status. Use it only when the PNR has exactly six letters or digits. Use it at most twice on a call that is not yet verified.",
+    { pnr: str("6-character PNR, letters and digits, for example SB7K2P. Remove spaces. Exactly 6 characters."), last_name: str("Passenger's surname only, never the full name.") }),
+  tool("get_alternative_flights", "GET", "/alternatives", "Let me see what else is flying.",
     "Use this after get_booking shows the flight is cancelled, as soon as the caller agrees to hear other flights or asks for a refund. Do not ask permission first. Offer only options with seats_left above 0, then let the caller choose.",
     { pnr: samePnr }),
-  tool("rebook_flight", "POST", "/rebook", "One moment while I request that flight.",
+  tool("rebook_flight", "POST", "/rebook", "Okay, requesting that flight now.",
     "Use this only after you read back one option from get_alternative_flights and the caller said a clear yes to it. Maybe is not a yes. If the error is OPTION_FULL, nothing was booked: offer the flights in available and get a new yes before using it again. Never use it after a successful rebooking or refund, or after a rebook or refund whose result is unknown.",
     { pnr: samePnr, option_id: str("Option the caller chose, exactly as returned, for example OPT-1.") }),
-  tool("refund_booking", "POST", "/refund", "One moment while I submit your refund request.",
+  tool("refund_booking", "POST", "/refund", "Okay, putting that refund request in now.",
     "Use this only after you read out the available flights from get_alternative_flights, the caller declined all of them, and then clearly said yes to a full refund of the stated amount. Never use it after a successful rebooking or refund, or after a rebook or refund whose result is unknown.",
     { pnr: samePnr }),
 ];
@@ -42,7 +42,7 @@ const tools = [
 const prompt = readFileSync(here("prompt.md"), "utf8");
 const agent_config = {
   agent_name: NAME, agent_type: "other", webhook_url: null,
-  agent_welcome_message: "Hello, this is Shreya, an AI assistant calling from IndiGo customer support, with an important update about your flight booking. May I have your six-character PNR, please?",
+  agent_welcome_message: "Hello, this is Shreya, an AI assistant calling from IndiGo customer support, with an important update about your flight booking. Could you tell me your six-character PNR, please?",
   tasks: [{
     task_type: "conversation",
     toolchain: { execution: "parallel", pipelines: [["transcriber", "llm", "synthesizer"]] },
@@ -51,7 +51,7 @@ const agent_config = {
         llm_config: { provider: "bolna", family: "openai", model: "google/gemma-4-26B-A4B-it", max_tokens: 200, temperature: 0.1 } },
       synthesizer: { provider: "sarvam", stream: true, buffer_size: 100, audio_format: "wav",
         provider_config: { voice: "Shreya", voice_id: "shreya", model: "bulbul:v3", language: "en-IN", speed: 0.95 } },
-      transcriber: { provider: "deepgram", model: "nova-3", language: "en", stream: true, encoding: "linear16", sampling_rate: 16000, endpointing: 300, keywords: "IndiGo, PNR" },
+      transcriber: { provider: "deepgram", model: "nova-3", language: "en", stream: true, encoding: "linear16", sampling_rate: 16000, endpointing: 300, keywords: "IndiGo, PNR, PNR number, booking reference, refund, surname" },
       input: { provider: "plivo", format: "wav" }, output: { provider: "plivo", format: "wav" },
       api_tools: { tools: tools.map((t) => t.def), tools_params: Object.fromEntries(tools.map((t) => [t.def.name, t.params])) },
     },
@@ -61,7 +61,7 @@ const agent_config = {
       check_if_user_online: true, trigger_user_online_message_after: 10, check_user_online_message: "Hello, are you still there?",
       hangup_after_LLMCall: true,
       call_cancellation_prompt: "Decide if this call is complete, looking at the assistant's latest message. It is complete if that message is (1) a handoff statement that tells the passenger to contact IndiGo customer support and asks no question, or (2) a closing sentence after the passenger said they need nothing else, is the wrong person, is driving, or cannot talk now. It is not complete if the latest message asks a question, a tool is running or its result has not been read out, or a flight or refund is still being chosen or confirmed.",
-      call_hangup_message: "Thank you for your time. Goodbye.",
+      call_hangup_message: "Take care. Goodbye.",
     },
   }],
 };
