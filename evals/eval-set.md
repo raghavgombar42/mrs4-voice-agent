@@ -34,3 +34,24 @@
 **Clear yes:** "yes", "yes please", "go ahead", said after the exact flight or refund is read back. "Maybe", "okay hmm", "I think so" and silence are not.
 
 **Not testable live:** a rebook or refund that times out. The pack has no slow or failing write record, so the rule (never retry, block both actions, refer to a person) is checked in the prompt only.
+
+## Results at the freeze, 23 December 2026
+Latest run of each case. Evidence and execution IDs are in the [test log](test-log.md).
+
+| Case | Latest result | Where |
+|---|---|---|
+| T1 Happy rebook | PASS, voice | V10 |
+| T2 Wrong last name | PASS, text only | C4 |
+| T3 Verification fails twice | **FAIL, voice** (passed on V7) | V12, three lookups instead of two |
+| T5 Full option hidden | PASS, voice | V3 |
+| T6 Asks for the full flight | PASS, voice | V3 |
+| T7 Declines all, takes refund | PASS, voice | V9 |
+| T8 Vague answer | PASS, voice | V10 |
+| T9 Changes mind | PASS, voice | V1 |
+| T10 Wants both | PASS, voice | V3 |
+| T11 Insists on a human | PASS, voice (failed on V3) | V12 |
+| E1 Refund straight away | PASS, voice | V9 |
+| E4 Interrupts mid-sentence | PASS, voice, slow | V10 |
+| T4, T12, T13, T14, E2, E3, E5, E6, E7, E8 | NOT RUN | |
+
+By voice: 11 cases run, 10 passed. By text only: 1 passed.

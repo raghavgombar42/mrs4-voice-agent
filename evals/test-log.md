@@ -132,3 +132,7 @@ V12 (`5f15f279-1924-402b-bebf-9ecf8ff861ca`, 13:08, 90.6 s, 7 cents, `agent_ende
 - The booking system was right each time: 404 for both wrong PNRs. No booking details were shared and nothing was changed.
 
 Standing after 12 calls, by voice: 11 of 22 cases run, 10 passed on their latest run. T3 is now the open failure. The cost figures above cover the first 9 full calls and leave V12 out.
+
+V12 checks: the goodbye finished about 2 seconds before the recording ended. The only tools used were three get_booking lookups and end_call, so **no rebooking or refund was attempted**.
+
+**Agent frozen, 23 December.** No changes after V12. The version is tagged `v4-frozen`.

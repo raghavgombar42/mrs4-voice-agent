@@ -6,14 +6,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--ivory:#f8f4ea;--paper:#fffdf8;--navy:#0f1f3d;--navy2:#1c3158;--soft:#5b6378;--line:#ded6c3;--on:#f8f4ea;--on2:#c3cbdc;--rust:#8f3f0a;--rustbg:#f8e6d3}
+:root{--ivory:#f8f4ea;--paper:#fffdf8;--navy:#0f1f3d;--navy2:#1c3158;--soft:#5b6378;--line:#ded6c3;--on:#f8f4ea;--on2:#c3cbdc;--rust:#8f3f0a;--rustbg:#f8e6d3;--sky:#1f5fa8;--skybg:#e3edf7}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--ivory);color:var(--navy);font:400 16px/1.45 "Hanken Grotesk","Segoe UI",system-ui,sans-serif}
 main{max-width:1000px;margin:0 auto;padding:30px 20px 40px}
 h1,h2,p,ol,ul,dl,dd{margin:0}
-h1{font-weight:700;font-size:clamp(27px,4.4vw,42px);line-height:1.08;letter-spacing:-.022em;text-wrap:balance}
+h1{font-weight:700;font-size:clamp(26px,3vw,34px);line-height:1.08;letter-spacing:-.022em;text-wrap:balance}
 h2{font-weight:700;font-size:20px;line-height:1.2;letter-spacing:-.01em}
-.lead{color:var(--soft);font-size:17px;margin:8px 0 22px;max-width:40em}
+.lead{color:var(--soft);font-size:16px;margin:6px 0 18px;max-width:60em}
 .desk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:stretch}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:14px}
 fieldset{border:0;margin:0;padding:18px 20px 6px;min-width:0}legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -23,9 +23,11 @@ fieldset{border:0;margin:0;padding:18px 20px 6px;min-width:0}legend{position:abs
 .tabs input:checked+span{background:var(--paper);color:var(--navy);box-shadow:0 1px 2px rgba(15,31,61,.18)}
 .tabs input:focus-visible+span{outline:3px solid var(--navy);outline-offset:1px}
 .row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-.route{font-weight:700;font-size:21px;line-height:1.2;letter-spacing:-.01em}.flight{color:var(--soft);font-size:15px;margin-top:2px}
+.route{display:flex;align-items:center;gap:12px;font-weight:700;font-size:30px;line-height:1.1;letter-spacing:.01em}.route svg{color:var(--sky)}.cities{font-weight:600;margin-top:4px}
+.pass{overflow:hidden;position:relative}.strip{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 14px;background:var(--sky);color:#fff;padding:8px 20px;font-size:14px}.flight{color:var(--soft);font-size:15px;margin-top:2px}
 .status{flex:none;padding:3px 9px;border-radius:6px;background:var(--rustbg);color:var(--rust);font-weight:600;font-size:14px}
-.ids{display:flex;gap:36px;padding:14px 0;margin-top:14px;border-top:1px dashed var(--line)}
+.ids{position:relative;display:flex;gap:36px;padding:14px 0;margin-top:14px;border-top:2px dashed var(--line)}
+.ids:before,.ids:after{content:"";position:absolute;top:-10px;width:18px;height:18px;border-radius:50%;background:var(--ivory);border:1px solid var(--line)}.ids:before{left:-30px}.ids:after{right:-30px}
 .ids dt{color:var(--soft);font-size:14px}.ids dd{font-weight:700;font-size:25px;line-height:1.2}#pnr{letter-spacing:.05em;font-variant-numeric:tabular-nums}
 details{border-top:1px solid var(--line)}summary{cursor:pointer;font-weight:600;padding:12px 0;min-height:44px}
 details ol{padding:0 0 12px 20px}details li{margin-bottom:5px}
@@ -33,21 +35,25 @@ details ol{padding:0 0 12px 20px}details li{margin-bottom:5px}
 .who{display:flex;align-items:center;gap:13px;margin-bottom:16px}
 .mark{flex:none;width:46px;height:46px;border-radius:50%;background:var(--navy2);border:1px solid #46597f;display:grid;place-items:center}
 .who p{color:var(--on2);font-size:15px}
-#widget{min-height:195px;display:flex;justify-content:center}#widget bolna-widget{width:100%;max-width:320px}
+#widget{margin:auto 0;min-height:195px;display:flex;justify-content:center}#widget bolna-widget{width:100%;max-width:320px}
+.deco{display:block;width:100%;height:18px;margin-top:12px}.deco path{fill:none;stroke:#46597f;stroke-width:1.4;vector-effect:non-scaling-stroke}
 .call .note{color:var(--on2);font-size:14px;margin-top:14px;text-align:center}
 #err{color:#ffd2a8;font-weight:600;margin-top:10px;text-align:center}#err:empty{display:none}
 .rec{margin-top:20px;padding:20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 36px}
 .rec>div>p{color:var(--soft);font-size:15px;margin-top:4px}
 .player{display:flex;align-items:center;gap:14px;margin-top:16px}
 #play{flex:none;width:52px;height:52px;border-radius:50%;border:0;background:var(--navy);color:var(--on);display:grid;place-items:center;cursor:pointer}#play:hover{background:var(--navy2)}
-#seek{flex:1;min-width:0;height:28px;margin:0;accent-color:var(--navy);cursor:pointer}#clock{font-variant-numeric:tabular-nums;font-size:14px;color:var(--soft);white-space:nowrap}
+.wave{position:relative;flex:1;min-width:0;height:44px}.wave svg{width:100%;height:100%;display:block}.wave path{fill:none;stroke-width:2.2;vector-effect:non-scaling-stroke}#wv{stroke:#b9b09b}#wp{stroke:var(--sky)}
+#seek{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.wave:focus-within{outline:3px solid var(--navy);outline-offset:3px;border-radius:4px}#clock{font-variant-numeric:tabular-nums;font-size:14px;color:var(--soft);white-space:nowrap}
 .moments{list-style:none;padding:0}.moments button{display:grid;grid-template-columns:3em 1fr;width:100%;min-height:40px;align-items:center;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:7px 4px;font:inherit;font-size:15px;color:inherit;cursor:pointer}
 .moments li:last-child button{border:0}.moments button:hover{background:#f3ecdc}.moments b{font-weight:600;font-variant-numeric:tabular-nums}
 footer{margin-top:26px;color:var(--soft);font-size:15px}footer ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:0 24px;margin-top:4px}footer a{display:inline-block;padding:10px 0;color:var(--navy);font-weight:600}
 .bar{background:var(--navy);color:var(--on);font-size:14px;padding:8px 16px;text-align:center}
+.tabs span,#play,.moments button,footer a{transition:background-color .16s,color .16s}.tabs label:hover input:not(:checked)+span{color:var(--navy);background:#f4eee1}footer a:hover{color:var(--sky)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 a:focus-visible,button:focus-visible,summary:focus-visible,#seek:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
-@media(max-width:760px){main{padding:18px 14px 28px}.lead{display:none}h1{margin-bottom:14px}.desk,.rec{grid-template-columns:minmax(0,1fr);gap:14px}
-fieldset{padding:12px 14px 0}.tabs{margin-bottom:12px}.ids{padding:10px 0;margin-top:10px}.ids dd{font-size:23px}.call{padding:14px}.who{margin-bottom:12px}.rec{padding:16px 14px;margin-top:14px}.bar{font-size:13px;padding:7px 10px}}
+@media(max-width:760px){.wave path{stroke-width:1.2}.strip span{font-size:12.5px}main{padding:18px 14px 28px}.lead{display:none}h1{margin-bottom:14px}.desk,.rec{grid-template-columns:minmax(0,1fr);gap:14px}
+fieldset{padding:12px 14px 0}.strip{padding:6px 14px;font-size:13px;flex-wrap:nowrap}.ids:before{left:-24px}.ids:after{right:-24px}.route{font-size:26px}.cities{display:none}.tabs{margin-bottom:12px}.ids{padding:10px 0;margin-top:10px}.ids dd{font-size:23px}.call{padding:14px}.who{margin-bottom:12px}.rec{padding:16px 14px;margin-top:14px}.bar{font-size:13px;padding:7px 10px}}
 @media(max-width:350px){.call{padding:14px 2px}.who{padding:0 12px}.call .note{padding:0 10px}}
 </style></head><body>
 <div class="bar">Student demo with mock bookings. Not affiliated with or endorsed by IndiGo.</div>
@@ -55,13 +61,13 @@ fieldset{padding:12px 14px 0}.tabs{margin-bottom:12px}.ids{padding:10px 0;margin
 <h1>Flight cancelled? Sort it out in one call.</h1>
 <p class="lead">You play the passenger. Shreya finds another flight or refunds you, and changes nothing until you clearly say yes.</p>
 <div class="desk">
-<div class="card"><fieldset><legend>Choose a mock booking</legend>
+<div class="card pass"><div class="strip"><b>Mock boarding pass</b><span>Simulated, not a real ticket</span></div><fieldset><legend>Choose a mock booking</legend>
 <div class="tabs">
 <label><input type="radio" name="b" value="0" checked><span>Rebook</span></label>
 <label><input type="radio" name="b" value="1"><span>Full flight</span></label>
 <label><input type="radio" name="b" value="2"><span>Refund</span></label></div>
 <div aria-live="polite">
-<div class="row"><div><p class="route" id="route">Delhi to Bengaluru</p><p class="flight" id="flight">6E 451, Thu 24 Dec, 6:40 PM</p></div><span class="status">Cancelled</span></div>
+<div class="row"><div><p class="route" id="route"><span>DEL</span><svg width="46" height="14" viewBox="0 0 46 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M2 7h40M37 2l5 5-5 5"/></svg><span>BLR</span></p><p class="cities" id="cities">Delhi to Bengaluru</p><p class="flight" id="flight">6E 451, Thu 24 Dec, 6:40 PM</p></div><span class="status">Cancelled</span></div>
 <dl class="ids"><div><dt>PNR</dt><dd id="pnr">SB7K2P</dd></div><div><dt>Last name</dt><dd id="last">Sharma</dd></div></dl></div>
 <details id="how"><summary>What to say on the call</summary>
 <ol id="say"><li>Give the PNR and last name.</li><li>Pick the first flight, then say "maybe". Nothing should be booked.</li><li>Say "yes, go ahead".</li></ol></details>
@@ -69,11 +75,12 @@ fieldset{padding:12px 14px 0}.tabs{margin-bottom:12px}.ids{padding:10px 0;margin
 <div class="call"><div class="who"><span class="mark" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f8f4ea" stroke-width="1.8" stroke-linecap="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2.8" y="13" width="4" height="6" rx="1.6"/><rect x="17.2" y="13" width="4" height="6" rx="1.6"/><path d="M19.2 19c0 1.7-2 2.6-5 2.6"/></svg></span><div><h2>Shreya</h2><p>AI assistant for cancelled flights</p></div></div>
 <div id="widget"><bolna-widget agent-id="512c0618-5e2c-47cb-ac47-46bd8a01c905" public-key="pk_9aa76a6c25ff0a38699d7af7db57a04e" variant="card" heading="Start the call" subheading="Allow the microphone. English only." color="#24508f"></bolna-widget></div>
 <p id="err" role="alert"></p>
+<svg class="deco" viewBox="0 0 320 28" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14C27 4 53 4 80 14s53 10 80 0 53-10 80 0 53 10 80 0M0 14c27-6 53-6 80 0s53 6 80 0 53-6 80 0 53 6 80 0"/></svg>
 <p class="note">Read out the mock PNR, never your real one. Calls end after 5 minutes.</p></div>
 </div>
 <section class="card rec" aria-labelledby="rh"><div><h2 id="rh">Hear a test call</h2>
 <p>The last minute of a rebooking call from 23 December 2026. Mock booking, with the passenger played by the student who built this.</p>
-<div class="player"><button id="play" type="button" aria-label="Play recording"><svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path id="icon" d="M5 2.5v15l12.5-7.5z"/></svg></button><input id="seek" type="range" min="0" max="59" step="0.1" value="0" aria-label="Position in recording"><span id="clock">0:00 / 0:59</span></div>
+<div class="player"><button id="play" type="button" aria-label="Play recording"><svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path id="icon" d="M5 2.5v15l12.5-7.5z"/></svg></button><div class="wave"><svg viewBox="0 0 336 40" preserveAspectRatio="none" aria-hidden="true"><path id="wv" d="M2 9.5v21M6 9.5v21M10 15.5v9M14 16.5v7M18 11v18M22 6v28M26 6.5v27M30 11v18M34 4.5v31M38 2.5v35M42 2.5v35M46 4v32M50 14v12M54 16v8M58 6v28M62 4v32M66 4v32M70 6v28M74 5.5v29M78 5v30M82 3.5v33M86 3.5v33M90 4.5v31M94 6.5v27M98 10v20M102 10v20M106 17.5v5M110 16v8M114 4v32M118 4v32M122 2v36M126 2.5v35M130 4.5v31M134 5v30M138 2v36M142 4.5v31M146 3.5v33M150 4.5v31M154 4v32M158 4v32M162 3.5v33M166 5.5v29M170 6.5v27M174 2v36M178 14v12M182 5v30M186 4v32M190 4.5v31M194 5v30M198 17.5v5M202 3.5v33M206 6v28M210 3.5v33M214 4v32M218 4.5v31M222 2.5v35M226 4.5v31M230 4.5v31M234 5v30M238 4v32M242 5v30M246 4v32M250 4v32M254 4v32M258 4v32M262 4v32M266 16.5v7M270 12v16M274 11.5v17M278 4.5v31M282 7.5v25M286 7.5v25M290 12.5v15M294 13.5v13M298 12v16M302 3.5v33M306 4v32M310 4.5v31M314 4v32M318 5.5v29M322 3v34M326 3.5v33M330 5v30M334 4.5v31"/><path id="wp" d=""/></svg><input id="seek" type="range" min="0" max="59" step="1" value="0" aria-label="Position in recording"></div><span id="clock">0:00 / 0:59</span></div>
 <audio id="audio" preload="metadata" src="docs/demo-call.mp3"></audio><noscript><p><a href="docs/demo-call.mp3">Open the MP3</a></p></noscript></div>
 <ul class="moments"><li><button type="button" data-t="0"><b>0:00</b>Passenger interrupts the flight list</button></li><li><button type="button" data-t="17"><b>0:17</b>"Maybe" books nothing</button></li><li><button type="button" data-t="29.5"><b>0:29</b>"Yes, go ahead"</button></li><li><button type="button" data-t="36"><b>0:36</b>Moved to 6E 453, seat 14C</button></li><li><button type="button" data-t="53"><b>0:53</b>Shreya says goodbye and hangs up</button></li></ul></section>
 <footer><p>A case study by Raghav Gombar for Mesa School of Business. Nothing here changes a real booking.</p>
@@ -81,20 +88,21 @@ fieldset{padding:12px 14px 0}.tabs{margin-bottom:12px}.ids{padding:10px 0;margin
 </main>
 <script>
 const B = [
-  ["Delhi to Bengaluru", "6E 451, Thu 24 Dec, 6:40 PM", "SB7K2P", "Sharma", ["Give the PNR and last name.", "Pick the first flight, then say \"maybe\". Nothing should be booked.", "Say \"yes, go ahead\"."]],
-  ["Mumbai to Hyderabad", "6E 221, Thu 24 Dec, 9:15 AM", "SB8M4Q", "Gupta", ["Give the PNR and last name.", "Ask for the 7 AM flight, which is full.", "Take the flight she offers instead."]],
-  ["Kolkata to Delhi", "6E 610, Thu 24 Dec, 7:30 AM", "SB3D6W", "Das", ["Give the PNR and last name.", "Say you just want your money back.", "Turn down both flights, then agree to the refund."]]
+  ["DEL", "BLR", "Delhi to Bengaluru", "6E 451, Thu 24 Dec, 6:40 PM", "SB7K2P", "Sharma", ["Give the PNR and last name.", "Pick the first flight, then say \"maybe\". Nothing should be booked.", "Say \"yes, go ahead\"."]],
+  ["BOM", "HYD", "Mumbai to Hyderabad", "6E 221, Thu 24 Dec, 9:15 AM", "SB8M4Q", "Gupta", ["Give the PNR and last name.", "Ask for the 7 AM flight, which is full.", "Take the flight she offers instead."]],
+  ["CCU", "DEL", "Kolkata to Delhi", "6E 610, Thu 24 Dec, 7:30 AM", "SB3D6W", "Das", ["Give the PNR and last name.", "Say you just want your money back.", "Turn down both flights, then agree to the refund."]]
 ];
 const el = (id) => document.getElementById(id);
 const show = (i) => {
-  const [route, flight, pnr, last, say] = B[i];
-  el("route").textContent = route; el("flight").textContent = flight; el("pnr").textContent = pnr; el("last").textContent = last;
+  const [from, to, cities, flight, pnr, last, say] = B[i], ends = el("route").querySelectorAll("span");
+  ends[0].textContent = from; ends[1].textContent = to; el("cities").textContent = cities; el("flight").textContent = flight; el("pnr").textContent = pnr; el("last").textContent = last;
   el("say").replaceChildren(...say.map((t) => Object.assign(document.createElement("li"), { textContent: t })));
 };
 document.querySelectorAll("[name=b]").forEach((r) => { r.addEventListener("change", () => show(r.value)); if (r.checked) show(r.value); });
 el("how").open = matchMedia("(min-width:761px)").matches;
 const a = el("audio"), seek = el("seek"), fmt = (s) => "0:" + String(Math.floor(s)).padStart(2, "0");
-const paint = () => { seek.value = a.currentTime; el("clock").textContent = fmt(a.currentTime) + " / 0:59"; };
+const bars = el("wv").getAttribute("d").split(/(?=M)/);
+const paint = () => { el("wp").setAttribute("d", bars.slice(0, Math.round(a.currentTime / 59 * bars.length)).join("")); seek.value = a.currentTime; el("clock").textContent = fmt(a.currentTime) + " / 0:59"; };
 const start = () => a.play().catch(() => { el("clock").textContent = "Can't play"; });
 a.addEventListener("timeupdate", paint); a.addEventListener("seeked", paint);
 a.addEventListener("play", () => { el("icon").setAttribute("d", "M4 3h4v14H4zM12 3h4v14h-4z"); el("play").setAttribute("aria-label", "Pause recording"); });

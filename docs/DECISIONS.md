@@ -21,5 +21,6 @@
 | Spell sound-alike letters with words after a failed lookup | D was heard as B on two calls and locked out a real passenger | One extra turn, only after a miss |
 | Simran voice, not Shreya | Bolna lists the Shreya voice under news. Sarvam describes Simran as rich and mature | Not yet compared by listeners |
 | The passenger can speak over the goodbye and cancel the hang-up | On call V9 the agent hung up before the passenger could ask for a person. Bolna's docs list no fixed pause after a goodbye | Background speech could keep a call open, at most twice |
+| Agent frozen on 23 December with a known PNR problem | On call V12 a misheard PNR led to three lookups. A late, untested change could have broken flows that pass | Some callers must repeat or spell their PNR |
 | No knowledge base, Telegram, email or second language | The pack does not ask for them | Breadth |
 | Public web-call page instead of Bolna's Share link | The Share link asked for a login in a private window | A small page to maintain |
