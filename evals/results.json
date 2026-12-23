@@ -1,0 +1,114 @@
+{
+  "total": {
+    "calls": 4,
+    "cost_cents": 57.75,
+    "bolna_hop_ms": {
+      "turns": 61,
+      "median": 394,
+      "p95": 1819,
+      "worst": 2381
+    }
+  },
+  "calls": [
+    {
+      "id": "9aafb242-edd6-4cb1-8e5a-56778b58cc6c",
+      "started": "2026-12-23T06:15:16.174628",
+      "provider": "web-call",
+      "seconds": 260.4,
+      "cost_cents": 15.75,
+      "ended": "Normal hangup",
+      "status": "completed",
+      "bolna_hop_ms": {
+        "turns": 22,
+        "median": 387,
+        "p95": 905,
+        "worst": 1948
+      },
+      "tools": [
+        "get_booking {\"pnr\": \"SB7K2P\", \"last_name\": \"sharnath\"}",
+        "  -> BOOKING_NOT_FOUND",
+        "get_booking {\"pnr\": \"SB7K2P\", \"last_name\": \"sharma\"}",
+        "  -> ok",
+        "get_alternative_flights {\"pnr\": \"SB7K2P\"}",
+        "  -> ok",
+        "rebook_flight {\"pnr\": \"SB7K2P\", \"option_id\": \"OPT-3\"}",
+        "  -> rebooked 6E 455",
+        "end_call {\"called_fun\": \"end_call\", \"reason\": \"conversation_complete\"}",
+        "  -> ok"
+      ]
+    },
+    {
+      "id": "5a9419fe-e424-40a8-8238-905b96ddcf51",
+      "started": "2026-12-23T06:21:33.752565",
+      "provider": "web-call",
+      "seconds": 294.1,
+      "cost_cents": 17.5,
+      "ended": "Normal hangup",
+      "status": "completed",
+      "bolna_hop_ms": {
+        "turns": 14,
+        "median": 371,
+        "p95": 2381,
+        "worst": 2381
+      },
+      "tools": [
+        "get_booking {\"pnr\": \"SB3B6W\", \"last_name\": \"das\"}",
+        "  -> BOOKING_NOT_FOUND",
+        "get_booking {\"pnr\": \"SB3D6W\", \"last_name\": \"das\"}",
+        "  -> ok",
+        "get_alternative_flights {\"pnr\": \"SB3D6W\"}",
+        "  -> ok",
+        "refund_booking {\"pnr\": \"SB3D6W\"}",
+        "  -> refunded RF-9698",
+        "end_call {\"called_fun\": \"end_call\", \"reason\": \"task_fulfilled\"}",
+        "  -> ok"
+      ]
+    },
+    {
+      "id": "e7bc9580-7273-4be6-afa3-860f6785dba9",
+      "started": "2026-12-23T06:27:02.497404",
+      "provider": "web-call",
+      "seconds": 278.9,
+      "cost_cents": 17.5,
+      "ended": "Normal hangup",
+      "status": "completed",
+      "bolna_hop_ms": {
+        "turns": 19,
+        "median": 410,
+        "p95": 1970,
+        "worst": 1970
+      },
+      "tools": [
+        "get_booking {\"pnr\": \"SB8M4Q\", \"last_name\": \"gupta\"}",
+        "  -> ok",
+        "get_alternative_flights {\"pnr\": \"SB8M4Q\"}",
+        "  -> ok",
+        "rebook_flight {\"pnr\": \"SB8M4Q\", \"option_id\": \"OPT-2\"}",
+        "  -> rebooked 6E 225"
+      ]
+    },
+    {
+      "id": "0dfc546d-c2f4-4a46-a511-3706725d724d",
+      "started": "2026-12-23T06:33:30.035369",
+      "provider": "web-call",
+      "seconds": 113,
+      "cost_cents": 7,
+      "ended": "Normal hangup",
+      "status": "completed",
+      "bolna_hop_ms": {
+        "turns": 6,
+        "median": 374,
+        "p95": 1819,
+        "worst": 1819
+      },
+      "tools": [
+        "get_booking {\"pnr\": \"SD7K2W\", \"last_name\": \"kumar\"}",
+        "  -> BOOKING_NOT_FOUND",
+        "get_booking {\"pnr\": \"SB7KP\", \"last_name\": \"kumar\"}",
+        "  -> BOOKING_NOT_FOUND",
+        "end_call {\"called_fun\": \"end_call\", \"reason\": \"verification_failed_twice\"}",
+        "  -> ok"
+      ]
+    }
+  ]
+}

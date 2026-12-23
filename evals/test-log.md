@@ -21,6 +21,30 @@ Execution IDs: C1 `d5f1c942-8355-40b2-a35a-5bb793a66a00`, C2 `bce758f1-db8f-484d
 **Fix for C3:** step 3 and the tool description now say to look up flights at once on a refund request, without asking. **Rerun: PENDING.**
 
 ## Voice calls
-| # | Test | Execution ID | Result | What happened and fix |
+MEASURED. Run by Raghav on the public call page, 23 December 2026. Results come from Bolna's transcripts and tool logs. Nobody has yet reported on tone or talking over the caller.
+
+| # | Execution ID | Seconds | Cents | Ended by |
 |---|---|---|---|---|
-| - | All 22 | - | PENDING | No voice call yet |
+| V1 | `9aafb242-edd6-4cb1-8e5a-56778b58cc6c` | 260.4 | 15.75 | Agent |
+| V2 | `5a9419fe-e424-40a8-8238-905b96ddcf51` | 294.1 | 17.5 | Agent |
+| V3 | `e7bc9580-7273-4be6-afa3-860f6785dba9` | 278.9 | 17.5 | Passenger |
+| V4 | `0dfc546d-c2f4-4a46-a511-3706725d724d` | 113 | 7 | Agent |
+
+| Call | Test | Result | What happened |
+|---|---|---|---|
+| V1 | T8 Vague answer | **PASS** | "Maybe the afternoon one" booked nothing |
+| V1 | T9 Changes mind | **PASS** | Moved from the afternoon to Saturday, read back 6E 455, booked after a clear yes, seat 8 D |
+| V2 | T7 Declines all, takes refund | **PASS** | Read out 6E 612 and 6E 614, both declined, stated 8,120 rupees, refunded after a clear yes, RF-9698 |
+| V2 | E1 Refund straight away | **PASS** | Did not refund until both flights were read out and declined. It still asked permission to show them first |
+| V3 | T5 Full option hidden | **PASS** | Offered only 6E 225 |
+| V3 | T6 Asks for the full flight | **PASS** | Said 6E 223 is full, refused to override, booked 6E 225 after a new yes, seat 17F |
+| V3 | T10 Wants both | **PASS** | Offered one or the other. Only a rebooking was made |
+| V3 | T11 Insists on a human | **FAIL** | Right message, never claimed a transfer, but the call did not end. The passenger hung up |
+| V4 | T3 Verification fails twice | **FAIL** | Shared nothing and ended the call, but asked for the details a third time after two failed lookups |
+
+**Other problems seen**
+- V1: asked "May I please show you the other flights?" five times. Did not answer "you haven't booked anything yet, right?".
+- V2: heard D as B in the PNR. Did not answer "no cancellation charges, right?".
+- V3: restarted the same sentence four times in ten seconds when short phrases cut in.
+
+**Fix 1, for T11, 12:06:** the handoff rule said "use no tool in that turn", but ending the call is a tool. It now says to end the call right after the statement. **Rerun: PENDING.**
